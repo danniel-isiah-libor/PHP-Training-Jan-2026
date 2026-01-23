@@ -135,10 +135,7 @@ while ($count <= 10) {
 <?php
 $num = 10;
 for ($i = 1; $i <= $num; $i++) {
-    for ($j = 0; $j < $i; $j++) {
-        echo '*';
-    }
-    echo '<br>';
+    echo str_repeat('*', $i).'<br>';
 }
 ?>
 </body>
