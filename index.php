@@ -1,6 +1,7 @@
 <?php
 
 require './helpers.php';
+require __DIR__.'/vendor/autoload.php';
 
 $name = 'Simon Javier';
 $age = 210;
@@ -31,7 +32,12 @@ $workExperiences = [
         'position' => 'Encoder',
         'tenure' => '2024-2025',
     ],
-]
+];
+
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+var_dump($_ENV['DB_USERNAME']);
 
 ?>
 
