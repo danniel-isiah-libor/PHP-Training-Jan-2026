@@ -26,6 +26,12 @@ include 'topics/06-conditionals.php';
 // 7. Switch case
 include 'topics/07-switch.php';
 
+// 8. PHP Loops
+include 'topics/08-loops.php';
+
+// 9. PHP Functions
+include 'topics/09-functions.php';
+
 // Include the HTML Footer
 include 'includes/footer.php';
 ?>
