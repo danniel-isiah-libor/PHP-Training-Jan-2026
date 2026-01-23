@@ -8,6 +8,7 @@ $grade = 60;
 $country = 'PH';
 
 $cars = ['Honda', 'Toyota', 'Ford'];
+$hobbies = ['Gaming', 'Listening to Music', 'Coding'];
 
 const MYCAR = 'Volvo';
 
@@ -83,5 +84,31 @@ $match = match ($country) {
 };
 echo $match; ?>.
     </h4>
+
+    <h3>List of Cars</h3>
+    <ul>
+        <?php
+            foreach ($cars as $car) {
+                echo "<li>$car</li>";
+            } ?>
+    </ul>
+
+    <h3>List of Hobbies</h3>
+    <ul>
+        <?php
+        for ($i = 0; $i < count($hobbies); $i++) {
+            echo "<li>$hobbies[$i]</li>";
+        } ?>
+    </ul>
+
+    <h3>Can you count up to 10?</h3>
+    <?php
+        $count = 1;
+
+while ($count <= 10) {
+    echo "$count ";
+    $count++;
+}?>
+
 </body>
 </html>
