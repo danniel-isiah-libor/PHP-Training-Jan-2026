@@ -4,6 +4,7 @@ $name = 'Simon Javier';
 $age = 210;
 $email = 'simonjavier812@gmail.com';
 $school = 'Laguna State Polytechnic University';
+$grade = 60;
 
 $cars = ['Honda', 'Toyota', 'Ford'];
 
@@ -33,6 +34,7 @@ $carObject = (object) $cars;
         <li>Age: <?php echo $age; ?></li>
         <li>Email: <?php echo $email; ?></li>
         <li>School: <?php echo $school; ?></li>
+        <li>Grade: <?php echo $grade; ?></li>
     </ul>
 
     <h3>
@@ -47,6 +49,26 @@ $carObject = (object) $cars;
                 echo 'You should have a senior citizen card.';
             } else {
                 echo 'Were you there when the meteor annihilated the dinosaurs?';
+            } ?>
+    </h3>
+    <h3 style="color:blue;">
+        <?php
+            switch ($grade) {
+                case $grade < 75:
+                    echo 'FAILED';
+                    break;
+                case $grade < 81:
+                    echo 'PASSED';
+                    break;
+                case $grade < 91:
+                    echo 'GOOD';
+                    break;
+                case $grade <= 100:
+                    echo 'EXCELLENT';
+                    break;
+                default:
+                    echo 'CHEATER';
+                    break;
             } ?>
     </h3>
 </body>
