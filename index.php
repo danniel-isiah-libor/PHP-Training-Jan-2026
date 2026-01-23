@@ -84,7 +84,10 @@ $y = 1;
 echo '<br />';
 
 var_dump($x + $y); // Adds $x and $y as numbers (Addition)
+echo '<br />';
+
 var_dump($x . $y); // Joins $x and $y together as a text string (Concatenation)
+echo '<br />';
 
 /*
 CASTING
@@ -92,8 +95,21 @@ CASTING
 
 $x = (int) '1';
 var_dump($x);
+echo '<br />';
 
 echo "The sum of $x + $y is 2.";
+echo '<br />';
+echo rand(10, 100);
+echo '<br />';
+
+define('DOMAIN_NAME', 'example.com');
+const SITE_NAME = 'learnphp.com'; // This is the same as using the define function for making constant variables.
+
+var_dump(DOMAIN_NAME); // If it is a constant, no need for $ symbol.
+echo '<br />';
+
+var_dump(__LINE__);
+
 ?>
 
 
