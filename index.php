@@ -9,6 +9,7 @@
 
 <body>
     <?php
+
     echo '<h1 style="color: red"> Hello, World! </h1>';
 
     // // $name = "John Doe"; // string
@@ -36,15 +37,15 @@
     // // // var_dump($cars);
     // // echo $cars[2];
 
-    // $name = "Danniel Libor";
-    // $age = 27;
-    // $company = "Inventive Media";
+    $name = "Danniel Libor";
+    $age = 27;
+    $company = "Inventive Media";
 
-    // echo "<ul>";
-    // echo "<li>Name: $name</li>";
-    // echo "<li>Age: $age</li>";
-    // echo "<li>Company: $company</li>";
-    // echo "</ul>";
+    echo "<ul>";
+    echo "<li>Name: $name</li>";
+    echo "<li>Age: $age</li>";
+    echo "<li>Company: $company</li>";
+    echo "</ul>";
 
     // $value = null; // empty type and empty value
     // $value = ''; // string type with empty value
@@ -79,17 +80,17 @@
 
     // var_dump("1.5" !== 1.5);
 
-    $age = 18;
+    // $age = 18;
 
-    if ($age >= 18) {
-        echo "You are an adult.";
-    } else if ($age == 17) {
-        echo "You are almost an adult.";
-    } else {
-        echo "You are a minor.";
-    }
+    // if ($age >= 18) {
+    //     echo "You are an adult.";
+    // } else if ($age == 17) {
+    //     echo "You are almost an adult.";
+    // } else {
+    //     echo "You are a minor.";
+    // }
 
-    echo "<br> DONE...";
+    // echo "<br> DONE...";
 
     /**
      * below 75 = failed
@@ -135,6 +136,97 @@
     // };
 
     // echo $match;
+
+    // $grade = 0;
+
+    // while ($grade < 5) {
+    //     echo "Your grade is: $grade <br>";
+    //     $grade++;
+    // }
+
+    // do {
+    //     echo "Your grade is: $grade <br>";
+    //     $grade++;
+    // } while ($grade < 5);
+
+    // for ($grade = 0; $grade < 5; $grade++) {
+    //     echo "Your grade is: $grade <br>";
+    // }
+
+    // $posts = [
+    //     'one' => [
+    //         'title' => 'Post 1',
+    //         'body' => 'This is the body of post 1'
+    //     ],
+    //     'two' => [
+    //         'title' => 'Post 2',
+    //         'body' => 'This is the body of post 2'
+    //     ],
+    // ];
+
+    // foreach ($posts as $post) {
+    //     echo "Post Title: " . $post['title'] . "<br>";
+    //     echo "Post Body: " . $post['body'] . "<br><br>";
+    // }
+
+    // echo  "<br> Finished loop.";
+
+    /**
+     * company name
+     * position
+     * tenure
+     */
+    $workExperiences = [
+        (object)[
+            'company' => 'Inventive Media',
+            'position' => 'Web Developer',
+            'tenure' => '2 years'
+        ],
+        (object)[
+            'company' => 'Tech Solutions',
+            'position' => 'Software Engineer',
+            'tenure' => '3 years'
+        ]
+    ];
+
+    echo "<ul>";
+
+    foreach ($workExperiences as $workExperience) {
+        // echo "<li>";
+        // echo "Company: " . $workExperience['company'] . "<br>";
+        // echo "Position: " . $workExperience['position'] . "<br>";
+        // echo "Tenure: " . $workExperience['tenure'] . "<br>";
+        // echo "</li>";
+
+        echo "<li>";
+        echo "Company: " . $workExperience->company . "<br>";
+        echo "Position: " . $workExperience->position . "<br>";
+        echo "Tenure: " . $workExperience->tenure . "<br>";
+        echo "</li>";
+    }
+
+    echo "</ul>";
+
+    /**
+     * *
+     * **
+     * ***
+     * ****
+     * *****
+     */
+
+    halfPyramid(5);
+
+    function halfPyramid($rows)
+    {
+        $result = "";
+
+        for ($x = 0; $x < $rows; $x++) {
+            $result .= "*";
+
+            echo $result . "<br>";
+        }
+    }
     ?>
 </body>
 
