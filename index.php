@@ -20,6 +20,17 @@ $carObject = (object) $cars;
 
 /* echo __DIR__; */
 
+$workExperiences = [
+    'Inventive Media' => [
+        'position' => 'Web Developer',
+        'tenure' => '2025-Present',
+    ],
+    'Municipality of Cavinti' => [
+        'position' => 'Encoder',
+        'tenure' => '2024-2025',
+    ],
+]
+
 ?>
 
 <!DOCTYPE html>
@@ -110,5 +121,14 @@ while ($count <= 10) {
     $count++;
 }?>
 
+    <h3>Work Experience</h3>
+    <?php
+        foreach ($workExperiences as $companyName => $description) {
+            echo "<h4><em>$companyName</em></h4>";
+            echo '<ul>';
+            echo "<li>Position: $description[position]</li>";
+            echo "<li>Tenure: $description[tenure]</li>";
+            echo '</ul>';
+        } ?>
 </body>
 </html>
