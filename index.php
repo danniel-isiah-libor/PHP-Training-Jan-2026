@@ -1,6 +1,6 @@
 <?php
 
-require_once './helpers.php';
+require './helpers.php';
 
 $name = 'Simon Javier';
 $age = 210;
