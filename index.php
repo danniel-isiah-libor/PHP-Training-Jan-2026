@@ -1,5 +1,7 @@
 <?php
 
+require_once './helpers.php';
+
 $name = 'Simon Javier';
 $age = 210;
 $email = 'simonjavier812@gmail.com';
@@ -131,12 +133,7 @@ while ($count <= 10) {
             echo '</ul>';
         } ?>
     <h3>Half Pyramid</h3>
+    <?php halfPyramid(10); ?>
 
-<?php
-$num = 10;
-for ($i = 1; $i <= $num; $i++) {
-    echo str_repeat('*', $i).'<br>';
-}
-?>
 </body>
 </html>
