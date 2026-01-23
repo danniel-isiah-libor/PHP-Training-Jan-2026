@@ -1,17 +1,22 @@
 <?php
 
 $name = 'Simon Javier';
-$age = 21;
+$age = 210;
 $email = 'simonjavier812@gmail.com';
 $school = 'Laguna State Polytechnic University';
 
 $cars = ['Honda', 'Toyota', 'Ford'];
 
+const MYCAR = 'Volvo';
+
 // turns string to array. you can specify the separator
 $explodedName = explode(' ', $name);
 
 $carObject = (object) $cars;
-var_dump($carObject->{'2'});
+/* var_dump($carObject->{'2'}); */
+
+/* echo __DIR__; */
+
 ?>
 
 <!DOCTYPE html>
@@ -30,5 +35,19 @@ var_dump($carObject->{'2'});
         <li>School: <?php echo $school; ?></li>
     </ul>
 
+    <h3>
+        <?php
+            if ($age <= 0) {
+                echo "You are still inside your mama's womb (or dad's kwan)";
+            } elseif ($age < 18) {
+                echo 'You are a minor.';
+            } elseif ($age < 60) {
+                echo 'You are an adult so act like one.';
+            } elseif ($age < 100) {
+                echo 'You should have a senior citizen card.';
+            } else {
+                echo 'Were you there when the meteor annihilated the dinosaurs?';
+            } ?>
+    </h3>
 </body>
 </html>
