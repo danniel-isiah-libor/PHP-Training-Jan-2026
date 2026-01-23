@@ -1,117 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PHP Training</title>
-</head>
-<body>
-
 <?php
-// echo '<script>alert("Hello, World!");</script>';
-echo '<h1 style="color: red">Employee Profile</h1>';
+// Include the HTML Header
+include 'includes/header.php';
 
-$name = 'Lathrell Pagsuguiron'; // string
-$age = 21; // integer
-$school = 'Technological Institute of the Philippines';
-$company = 'Inventive Media';
-$isAdmin = false; // boolean
+// === PHP Training Modules ===
+// The following modules cover different aspects of PHP basics.
 
-$firstName = 'Lathrell';
-$lastName = 'Pagsuguiron';
-/* 
-The concatenation for PHP is '.' not '+'. This is the OLD way.
-*/
-echo $firstName . ' ' . $lastName;
-echo '<br />'; // Break line if you want to use new line. It adopts the HTML tags convention.
-//
+// 1. Variables, Data Types, and Strings
+include 'topics/01-variables.php';
 
-/* 
-The NEW way.
-*/
-echo "My name is $name";
-echo '<br />';
-echo "I am $age years old.";
-echo '<br />';
-echo "I study at $school.";
-echo '<br />';
+// 2. Arrays
+include 'topics/02-arrays.php';
 
-/* This is an array named `cars` */
-$cars = ['Honda', 'Toyota', 'Ford'];
+// 3. String Manipulation Functions
+include 'topics/03-strings.php';
 
-/* 
-This is for debugging purposes.
-*/
-print_r($cars);
-var_dump($cars);
-echo '<br />';
+// 4. Numbers, Casting, and Math
+include 'topics/04-numbers.php';
 
-// This will not cause an error because your just displaying the item inside the `cars` array.
-echo $cars[1];
+// 5. Constants
+include 'topics/05-constants.php';
 
-// Use double quotes if you want to concatenate a variable.
-echo "
-<h1>Company Profile</h1>
-<ul>
-    <li>My name is $name</li>
-    <li>I am $age years old.</li>
-    <li>I am a student at $school</li>
-    <li>I am an intern at $company</li>
-</ul>
-";
+// 6. Control Structures (If/Else)
+include 'topics/06-conditionals.php';
 
-$value = null; // empty type and empty value
-$value = ''; // string type with empty value
-$value = []; // array type with empty value
+// 7. Switch case
+include 'topics/07-switch.php';
 
-echo '<br />';
-
-echo strlen($age);
-echo '<br />';
-
-echo strpos('Hi, I am Lath!', 'Lath');
-echo '<br />';
-
-$new_name = str_replace('Pagsuguiron', 'Tamboong', $name);
-echo $new_name;
-echo '<br />';
-
-$explodedName = explode(' ', $name); // We need to use space in order to separate each of the item to make it an array
-var_dump($explodedName);
-
-$x = '1';
-$y = 1;
-echo '<br />';
-
-var_dump($x + $y); // Adds $x and $y as numbers (Addition)
-echo '<br />';
-
-var_dump($x . $y); // Joins $x and $y together as a text string (Concatenation)
-echo '<br />';
-
-/*
-CASTING
-*/
-
-$x = (int) '1';
-var_dump($x);
-echo '<br />';
-
-echo "The sum of $x + $y is 2.";
-echo '<br />';
-echo rand(10, 100);
-echo '<br />';
-
-define('DOMAIN_NAME', 'example.com');
-const SITE_NAME = 'learnphp.com'; // This is the same as using the define function for making constant variables.
-
-var_dump(DOMAIN_NAME); // If it is a constant, no need for $ symbol.
-echo '<br />';
-
-var_dump(__LINE__);
-
+// Include the HTML Footer
+include 'includes/footer.php';
 ?>
-
-
-</body>
-</html>
