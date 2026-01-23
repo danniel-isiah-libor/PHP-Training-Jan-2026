@@ -5,6 +5,7 @@ $age = 210;
 $email = 'simonjavier812@gmail.com';
 $school = 'Laguna State Polytechnic University';
 $grade = 60;
+$country = 'PH';
 
 $cars = ['Honda', 'Toyota', 'Ford'];
 
@@ -69,7 +70,18 @@ $carObject = (object) $cars;
                 default:
                     echo 'CHEATER';
                     break;
-            } ?>
+            }?>
     </h3>
+    <h4> You live in the 
+<?php
+$match = match ($country) {
+    'AU' => 'Australia',
+    'PH' => 'Philippines',
+    'EU' => 'Europe',
+    'US' => 'United States',
+    default => 'Unknown Country',
+};
+echo $match; ?>.
+    </h4>
 </body>
 </html>
