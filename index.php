@@ -97,6 +97,44 @@
      * 81-90 = good
      * 91-100 = excellent
      */
+
+    // $grade = 100;
+
+    // if ($grade < 75) {
+    //     echo "Failed";
+    // } else if ($grade >= 75 && $grade <= 80) {
+    //     echo "Pass";
+    // } else if ($grade >= 81 && $grade <= 90) {
+    //     echo "Good";
+    // } else {
+    //     echo "Excellent";
+    // }
+
+    $country = "AU";
+
+    // switch ($country) {
+    //     case "AU":
+    //         echo "Australia";
+    //         break;
+    //     case "US":
+    //         echo "United States";
+    //         break;
+    //     case "PH":
+    //         echo "Philippines";
+    //         break;
+    //     default:
+    //         echo "Unknown Country";
+    //         break;
+    // }
+
+    // $match = match ($country) {
+    //     "AU" => "Australia",
+    //     "US" => "United States",
+    //     "PH" => "Philippines",
+    //     default => "Unknown Country",
+    // };
+
+    // echo $match;
     ?>
 </body>
 
