@@ -130,5 +130,16 @@ while ($count <= 10) {
             echo "<li>Tenure: $description[tenure]</li>";
             echo '</ul>';
         } ?>
+    <h3>Half Pyramid</h3>
+
+<?php
+$num = 10;
+for ($i = 1; $i <= $num; $i++) {
+    for ($j = 0; $j < $i; $j++) {
+        echo '*';
+    }
+    echo '<br>';
+}
+?>
 </body>
 </html>
