@@ -52,8 +52,47 @@
               <li>Age: $myAge</li> 
               <li>Organization: $myOrg</li></ul><br >";
 
-    
-    
+    $grade = 1000000;          
+
+    if ($grade >= 91 && $grade <= 100){
+        echo 'EXCELLENT!';
+    } else if ($grade >= 81 && $grade <= 90) {
+        echo 'GOOD!';
+    } else if ($grade >= 75 && $grade <=80) {
+        echo 'PASSED!';
+    } else if ($grade > 101){
+        echo 'You have entered a Wrong Number';
+    } else {
+        echo 'FAILED!';
+    }
+
+    // $workExperience = ['PHILIPPINE MILITARY ACADEMY', 'CLERK I', '2 Years'];
+
+    // echo '<br>';
+
+    // foreach ($workExperience as $myExperience) {
+    //     echo "Company Name:  $workExperience[0]<br>";
+    //     echo "Position:  $workExperience[1]<br>";
+    //     echo "Tenure:  $workExperience[2]<br>";                
+    // }
+
+    // $workExperience = [
+    //     [
+    //         'Company' => 'Philippine Military Academy',
+    //         'Position' => 'Clerk I',
+    //         'Tenure' => '2 Years'
+    //     ]
+    // ];
+
+    echo '<br>';
+
+    $rows = 6;
+for ($num = 1;$num <= $rows; $num++){
+    for ($x = 1; $x <=$num; $x++){
+        echo "*";
+    }
+    echo "<br>";
+}
     
     ?>
 
