@@ -134,14 +134,129 @@
           // }
 
           // match statement - new in PHP 8
-          $match = match ($country) {
-              "AU"    => "Australia",
-              "US"    => "United States",
-              "PH"    => "Philippines",
-              default => "Unknown Country",
-          };
+          // $match = match ($country) {
+          //     "AU"    => "Australia",
+          //     "US"    => "United States",
+          //     "PH"    => "Philippines",
+          //     default => "Unknown Country",
+          // };
 
-          echo $match;
+          // echo $match;
+
+          // while loop
+          // $grade = 0;
+
+          // while ($grade < 5) {
+          //     echo "Your grade is: $grade <br>";
+          //     $grade++;
+          // }
+
+          // do-while loop
+          // do {
+          //     echo "Your grade is: $grade <br>";
+          //     $grade++;
+          // } while ($grade < 5);
+
+          // for loop
+          // for ($grade = 0; $grade < 5; $grade++) {
+          //     echo "Your grade is: $grade <br>";
+          // }
+
+          // foreach loop
+          // $cars = ['honda', 'toyota', 'ford'];
+
+          // foreach ($cars as $car) {
+          //     echo "Car: $car <br>";
+          // }
+
+          // echo "Finish loop";
+
+          // associative array
+          // $posts = [
+          //     1 => [
+          //         'title' => 'Post 1',
+          //         'body'  => 'This is the body of post 1',
+          //     ],
+          //     2 => [
+          //         'title' => 'Post 2',
+          //         'body'  => 'This is the body of post 2',
+          //     ],
+
+          // ];
+
+          // foreach ($posts as $post) {
+          //     echo "Post Title: " . $post['title'] . "<br>";
+          //     echo "Post body: " . $post['body'] . "<br>";
+          // }
+
+          // associative array / multi-dimensional array activity
+          // $workExperiences = [
+          //     1 => [
+          //         'name'         => "Christian Catuday",
+          //         'email'        => "christiancatuady13@gmail.com",
+          //         'age'          => 22,
+          //         'company_name' => "Inventive Media",
+          //         'position'     => "Web Developer",
+          //         'tenure'       => "3 years",
+          //     ],
+
+          // ];
+
+          // echo "<h1>Profile</h1>";
+          // echo "<br>";
+          // foreach ($workExperiences as $item) {
+          //     echo "Name: " . $item['name'] . "<br>";
+          //     echo "Email: " . $item['email'] . "<br>";
+          //     echo "Age: " . $item['age'] . "<br>";
+          //     echo "Company Name: " . $item['company_name'] . "<br>";
+          //     echo "Position: " . $item['position'] . "<br>";
+          //     echo "Tenure: " . $item['tenure'] . "<br>";
+          // }
+
+          // nested loop activity half pyramid
+          // echo "<h1>Nested Loop Practice </h1> <br>";
+          // $num = 5;
+          // for ($i = 0; $i < $num; $i++) {
+          //     echo "<br>";
+          //     for ($j = 0; $j <= $i; $j++) {
+          //         echo "*";
+          //     }
+          // }
+
+          // function of half pyramid
+          // function halfPyramid($rows)
+          // {
+          //     for ($i = 0; $i < $rows; $i++) {
+          //         echo "<br>";
+          //         for ($j = 0; $j <= $i; $j++) {
+          //             echo "*";
+          //         }
+          //     }
+
+          // }
+
+          // halfPyramid(10);
+
+          // object arrays
+          echo "<h1>Object Array Practice </h1> <br>";
+
+          $workExperiences = [
+              1 => (object) [
+                  'name'         => "Christian Catuday",
+                  'email'        => "christiancatuady13@gmail.com",
+                  'age'          => 22,
+                  'company_name' => "Inventive Media",
+                  'position'     => "Web Developer",
+                  'tenure'       => "3 years",
+              ],
+
+          ];
+
+          foreach ($workExperiences as $item) {
+              echo "Name: " . $item->name . "<br>";
+              echo "Email: " . $item->email . "<br>";
+          }
+
       ?>
     </div>
   </section>
