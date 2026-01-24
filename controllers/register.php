@@ -1,5 +1,10 @@
 <?php
 
+// if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+//     header("Location: /404.php");
+//     die();
+// }
+
 $firstName = htmlspecialchars($_POST['firstName']); // alpha and required
 $lastName = htmlspecialchars($_POST['lastName']); // alpha and required
 $email = htmlspecialchars($_POST['email']); // email format and required
