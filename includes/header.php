@@ -21,6 +21,7 @@
                         <li><a href="home.php" class="hover:text-blue-200 transition-colors">Home</a></li>
                         <li><a href="index.php" class="hover:text-blue-200 transition-colors">Topics</a></li>
                         <li><a href="register.php" class="hover:text-blue-200 transition-colors">Register</a></li>
+                        <li><a href="profile.php" class="hover:text-blue-200 transition-colors">Profile</a></li>
                     </ul>
                 </nav>
             </div>

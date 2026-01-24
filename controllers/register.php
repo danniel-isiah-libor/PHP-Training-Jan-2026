@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header("Location: ../register.php");
+    die();
+}
+
 $firstName = htmlspecialchars($_POST['first_name']);
 $lastName = htmlspecialchars($_POST['last_name']);
 $email = htmlspecialchars($_POST['email']);
@@ -11,7 +16,20 @@ $errors = [];
 
 validateFields();
 
+
 // Saving user to database logic goes here
+
+// Session...
+// Store session...
+$_SESSION['user'] = [
+    'first_name' => $firstName,
+    'last_name' => $lastName,
+    'email' => $email
+];
+
+// Redirect to profile
+header("Location: ../profile.php");
+exit();
 
 function validateFields()
 {
