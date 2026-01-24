@@ -2,8 +2,13 @@
 <html lang="en" class="h-full bg-gray-900">
 
 <?php
+session_start();
 const title = "Login";
-require "./components/head.php"; ?>
+require "./components/head.php";
+
+$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+unset($_SESSION['errors']);
+?>
 
 <body class="h-full">
     <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
@@ -14,7 +19,7 @@ require "./components/head.php"; ?>
         </div>
 
         <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-md">
-            <form action="#" method="POST" class="space-y-6">
+            <form action="./controllers/LoginController.php" method="POST" class="space-y-6">
                 <?php
                 $attribute = [
                     'label' => 'Email Address',

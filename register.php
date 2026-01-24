@@ -7,6 +7,7 @@ const title = "Register";
 require "./components/head.php";
 
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+unset($_SESSION['errors']);
 ?>
 
 <body class="h-full">
