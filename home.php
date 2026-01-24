@@ -2,8 +2,27 @@
 <html lang="en" class="h-full bg-gray-900">
 
 <?php
+session_start();
 const title = "Homepage";
-require "./components/head.php"; ?>
+require "./components/head.php";
+
+if (
+    isset($_SESSION['first-name']) &&
+    isset($_SESSION['last-name']) &&
+    isset($_SESSION['email'])
+) {
+    $firstName = $_SESSION['first-name'];
+    $lastName = $_SESSION['last-name'];
+    $email = $_SESSION['email'];
+    unset(
+        $_SESSION['first-name'],
+        $_SESSION['last-name'],
+        $_SESSION['email'],
+    );
+} else {
+    header("Location: ./register.php");
+}
+?>
 
 <body class="h-full">
     <div class="min-h-full">
@@ -146,8 +165,13 @@ require "./components/head.php"; ?>
             </div>
         </header>
         <main>
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <!-- Your content -->
+            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 text-white">
+                <p>Name:
+                    <?= $firstName . " " . "$lastName" ?>
+                </p>
+                <p>Email:
+                    <?= $email ?>
+                </p>
             </div>
         </main>
     </div>
