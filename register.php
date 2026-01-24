@@ -23,7 +23,7 @@ $formFields = [
         'name' => 'last_name',
         'id' => 'last_name',
         'colSpan' => 'col-span-12 md:col-span-6',
-        'required' => false,
+        'required' => true,
         'placeholder' => 'Enter your last name'
     ],
     [
