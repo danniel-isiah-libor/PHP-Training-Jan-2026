@@ -5,6 +5,10 @@
 $title = "Login";
 
 require "./components/head.php";
+
+session_start();
+$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+session_destroy();
 ?>
 
 <body class="h-full">
@@ -15,7 +19,7 @@ require "./components/head.php";
     </div>
 
     <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-      <form action="#" method="POST" class="space-y-6">
+      <form action="./controllers/login.php" method="POST" class="space-y-6">
 
         <?php
         // $fNameLabel = "First Name";

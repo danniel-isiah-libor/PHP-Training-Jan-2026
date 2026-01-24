@@ -5,6 +5,10 @@
 $title = "Home";
 
 require "./components/head.php";
+
+session_start();
+$user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
+
 ?>
 
 <body>
@@ -111,7 +115,12 @@ require "./components/head.php";
     </header>
     <main>
       <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <!-- Your content -->
+        <div class="flex items-center justify-center">
+          <p class="text-gray-800 text-md font-bold">Name: <?php echo $user['firstName'] ?></p>
+        </div>
+        <div class="flex items-center justify-center">
+          <p class="text-gray-800 text-md">Email: <?php echo $user['email'] ?></p>
+        </div>
       </div>
     </main>
   </div>
