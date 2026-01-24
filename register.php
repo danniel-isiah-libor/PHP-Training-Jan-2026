@@ -85,12 +85,8 @@ $buttonConfig = [
         include 'components/page-header.php';
 
         session_start();
-        if (isset($_SESSION['registration_error'])) {
-            echo '<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">';
-            echo htmlspecialchars($_SESSION['registration_error']);
-            echo '</div>';
-            unset($_SESSION['registration_error']);
-        }
+        $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+        session_destroy();
         ?>
 
         <form action="controllers/register.php" method="POST">

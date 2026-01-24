@@ -1,11 +1,11 @@
 <?php
 session_start();
 
-$firstName = $_POST['first_name'] ?? '';
-$lastName = $_POST['last_name'] ?? '';
-$email = $_POST['email'] ?? '';
-$password = $_POST['password'] ?? '';
-$confirmPassword = $_POST['confirm_password'] ?? '';
+$firstName = htmlspecialchars($_POST['first_name']);
+$lastName = htmlspecialchars($_POST['last_name']);
+$email = htmlspecialchars($_POST['email']);
+$password = htmlspecialchars($_POST['password']);
+$confirmPassword = htmlspecialchars($_POST['confirm_password']);
 
 $errors = [];
 
@@ -43,13 +43,7 @@ if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
     $_SESSION['old_input'] = $_POST;
     header("Location: ../register.php");
-    exit();
+    die();
 }
 
-// Registration successful - process the data
-// TODO: Save to database
-
-// For now, just display success
-$_SESSION['success'] = "Registration successful! You can now login.";
-header("Location: ../login.php");
-exit();
+// Saving user to database logic goes here
