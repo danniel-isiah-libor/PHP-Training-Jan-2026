@@ -18,13 +18,7 @@ validateFields();
 // TODO: saving...
 // saving();
 // authenticate();
-
-// session...
-// store session...
-// redirect to profile....
-
-// get session...
-// display profile info...
+redirection();
 
 
 
@@ -36,6 +30,22 @@ validateFields();
 
 
 
+function redirection()
+{
+    global $firstName, $lastName, $email;
+
+    session_start();
+
+    $_SESSION['user'] = [
+        'firstName' => $firstName,
+        'lastName' => $lastName,
+        'fullName' => $firstName . " " . $lastName,
+        'email' => $email
+    ];
+
+    header("Location: /profile.php");
+    die(); // exit();
+}
 
 function validateFields()
 {
