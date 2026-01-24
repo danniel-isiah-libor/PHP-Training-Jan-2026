@@ -73,10 +73,9 @@
           // var_dump($x + $y);
 
           // constant value
-
           // define('DOMAIN_VALUE', 'inventivemedia.com');
           // const DOMAIN_VALUE = "inventivemedia.com";
-          // // var_dump(__DIR__);
+          // var_dump(__DIR__);
           // var_dump(__LINE__);
 
           // var_dump("1" == 1);
@@ -238,7 +237,24 @@
           // halfPyramid(10);
 
           // object arrays
-          echo "<h1>Object Array Practice </h1> <br>";
+          // echo "<h1>Object Array Practice </h1> <br>";
+
+          // $workExperiences = [
+          //     1 => (object) [
+          //         'name'         => "Christian Catuday",
+          //         'email'        => "christiancatuady13@gmail.com",
+          //         'age'          => 22,
+          //         'company_name' => "Inventive Media",
+          //         'position'     => "Web Developer",
+          //         'tenure'       => "3 years",
+          //     ],
+
+          // ];
+
+          // foreach ($workExperiences as $item) {
+          //     echo "Name: " . $item->name . "<br>";
+          //     echo "Email: " . $item->email . "<br>";
+          // }
 
           $workExperiences = [
               1 => (object) [
@@ -252,10 +268,67 @@
 
           ];
 
-          foreach ($workExperiences as $item) {
-              echo "Name: " . $item->name . "<br>";
-              echo "Email: " . $item->email . "<br>";
+          // function practice - makes the code reusable
+          function displayWorkExperiences($workExperiences)
+          {
+              echo "<h1>Object Array Practice </h1> <br>";
+
+              foreach ($workExperiences as $item) {
+                  echo "Name: " . $item->name . "<br>";
+                  echo "Email: " . $item->email . "<br>";
+              }
           }
+
+          // function with default values
+          function setHeight($minHeight = 50)
+          {
+              echo "The height is: $minHeight <br>";
+          }
+
+          function showGrade($grade = 75)
+          {
+              echo "Your grade: $grade";
+
+              echo "<br>";
+
+              if ($grade >= 75 && $grade <= 80) {
+                  echo "Result: pass <br>";
+              } elseif ($grade > 80 && $grade <= 90) {
+                  echo "Result: good <br>";
+              } elseif ($grade > 90 && $grade <= 100) {
+                  echo "Result: excellent <br>";
+              } else {
+                  echo "Result: failed <br>";
+              }
+          }
+
+          // showGrade(80);
+          // showGrade();
+          // showGrade(65);
+
+          // displayWorkExperiences($workExperiences);
+          // echo "<br>";
+          // setHeight(70);
+
+          function getUser()
+          {
+              $name    = 'Christian';
+              $age     = 27;
+              $company = "Inventive Media";
+
+              $array = [
+                  'name'    => $name,
+                  'age'     => $age,
+                  'company' => $company,
+              ];
+
+              return $array;
+          }
+
+          // implode - array to string
+          echo implode(",", getUser());
+          echo "<br>";
+          echo "Name: " . getUser()['name'] . "<br>";
 
       ?>
     </div>
