@@ -15,9 +15,12 @@ $errors = [];
 
 if (validateFields()) {
     session_start();
-    $_SESSION['first-name'] = $firstName;
-    $_SESSION['last-name'] = $lastName;
-    $_SESSION['email'] = $email;
+    $_SESSION['user'] = [
+        "first-name" => $firstName,
+        "last-name" => $lastName,
+        "email" => $email,
+    ];
+
     header("Location: ../home.php");
 }
 

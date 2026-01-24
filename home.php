@@ -6,19 +6,12 @@ session_start();
 const title = "Homepage";
 require "./components/head.php";
 
-if (
-    isset($_SESSION['first-name']) &&
-    isset($_SESSION['last-name']) &&
-    isset($_SESSION['email'])
-) {
-    $firstName = $_SESSION['first-name'];
-    $lastName = $_SESSION['last-name'];
-    $email = $_SESSION['email'];
-    unset(
-        $_SESSION['first-name'],
-        $_SESSION['last-name'],
-        $_SESSION['email'],
-    );
+if (isset($_SESSION['user'])) {
+    $user = $_SESSION['user'];
+    $firstName = $user['first-name'];
+    $lastName = $user['last-name'];
+    $email = $user['email'];
+    unset($_SESSION['user']);
 } else {
     header("Location: ./register.php");
 }
