@@ -1,22 +1,44 @@
 <?php
 
-$email = $_POST['email'] ?? '';
-$password = $_POST['password'] ?? '';
+$email = htmlspecialchars($_POST['email']);
+$password = htmlspecialchars($_POST['password']);
 
 $errors = [];
 
 validateFields();
 
+// TODO: authentication...
+// authenticate();
+
+
+
+
+
+
+
+
+
+
 function validateFields()
 {
     global $email, $password, $errors;
 
-    if (!isset($email) || empty($email)) {
-        $errors['email'] = "Invalid credentials.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (
+        !isset($email) ||
+        empty($email) ||
+
+        !isset($password) ||
+        empty($password)
+    ) {
         $errors['email'] = "Invalid credentials.";
     }
-    if (!isset($password) || empty($password)) {
-        $errors['password'] = "Invalid credentials.";
-    };
+
+    if (!empty($errors)) {
+        session_start();
+
+        $_SESSION['errors'] = $errors;
+
+        header("Location: /login.php");
+        die(); // exit();
+    }
 }
