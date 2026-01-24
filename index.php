@@ -37,14 +37,27 @@
     // // // var_dump($cars);
     // // echo $cars[2];
 
-    $name = "Danniel Libor";
-    $age = 27;
-    $company = "Inventive Media";
+    function getUser()
+    {
+        $name = "Danniel Libor";
+        $age = 27;
+        $company = "Inventive Media";
+
+        $array = [
+            'name' => $name,
+            'age' => $age,
+            'company' => $company
+        ]; // associative array
+
+        return $array;
+    }
+
+    $user = getUser(); // associative array
 
     echo "<ul>";
-    echo "<li>Name: $name</li>";
-    echo "<li>Age: $age</li>";
-    echo "<li>Company: $company</li>";
+    echo "<li>Name: " . $user['name'] . "</li>";
+    echo "<li>Age: " . $user['age'] . "</li>";
+    echo "<li>Company: " . $user['company'] . "</li>";
     echo "</ul>";
 
     // $value = null; // empty type and empty value
@@ -101,17 +114,34 @@
 
     // $grade = 100;
 
-    // if ($grade < 75) {
-    //     echo "Failed";
-    // } else if ($grade >= 75 && $grade <= 80) {
-    //     echo "Pass";
-    // } else if ($grade >= 81 && $grade <= 90) {
-    //     echo "Good";
-    // } else {
-    //     echo "Excellent";
+    // function checkGrade($grade = 0)
+    // {
+    //     if ($grade < 75) {
+    //         echo "Failed";
+    //     } else if ($grade >= 75 && $grade <= 80) {
+    //         echo "Pass";
+    //     } else if ($grade >= 81 && $grade <= 90) {
+    //         echo "Good";
+    //     } else {
+    //         echo "Excellent";
+    //     }
     // }
 
-    $country = "AU";
+    // checkGrade(100);
+
+    // echo "<br>";
+
+    // checkGrade(0);
+
+    // echo "<br>";
+
+    // checkGrade();
+
+    // echo "<br>";
+
+    // checkGrade(90);
+
+    // $country = "AU";
 
     // switch ($country) {
     //     case "AU":
@@ -189,23 +219,28 @@
         ]
     ];
 
-    echo "<ul>";
+    displayWorkExperiences($workExperiences);
 
-    foreach ($workExperiences as $workExperience) {
-        // echo "<li>";
-        // echo "Company: " . $workExperience['company'] . "<br>";
-        // echo "Position: " . $workExperience['position'] . "<br>";
-        // echo "Tenure: " . $workExperience['tenure'] . "<br>";
-        // echo "</li>";
+    function displayWorkExperiences($workExperiences)
+    {
+        echo "<ul>";
 
-        echo "<li>";
-        echo "Company: " . $workExperience->company . "<br>";
-        echo "Position: " . $workExperience->position . "<br>";
-        echo "Tenure: " . $workExperience->tenure . "<br>";
-        echo "</li>";
+        foreach ($workExperiences as $workExperience) {
+            // echo "<li>";
+            // echo "Company: " . $workExperience['company'] . "<br>";
+            // echo "Position: " . $workExperience['position'] . "<br>";
+            // echo "Tenure: " . $workExperience['tenure'] . "<br>";
+            // echo "</li>";
+
+            echo "<li>";
+            echo "Company: " . $workExperience->company . "<br>";
+            echo "Position: " . $workExperience->position . "<br>";
+            echo "Tenure: " . $workExperience->tenure . "<br>";
+            echo "</li>";
+        }
+
+        echo "</ul>";
     }
-
-    echo "</ul>";
 
     /**
      * *
@@ -233,6 +268,27 @@
     $dotenv->load();
 
     var_dump($_ENV['DB_USERNAME']);
+
+    echo "<br>";
+
+    $x = 0;
+
+    function compute()
+    {
+        global $x; // 3
+
+        static $y = 1; // 3
+
+        $x = $x + $y; // 6
+
+        $y = $y + 1; // 4
+
+        echo $x . "<br>";
+    }
+
+    compute(); // 1
+    compute(); // 3
+    compute(); // 6
     ?>
 </body>
 
