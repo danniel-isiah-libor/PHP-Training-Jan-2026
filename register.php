@@ -7,6 +7,7 @@ require "./components/head.php";
 
 session_start();
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+session_destroy();
 ?>
 
 <body class="h-full">
