@@ -54,33 +54,33 @@ $dotenv->load();
     <h1>Employee Profile</h1>
     <ul>
         <li>Name:
-            <?php echo $user['name']; ?>
+            <?= $user['name']; ?>
         </li>
         <li>Age:
-            <?php echo $user['age']; ?>
+            <?= $user['age']; ?>
         </li>
         <li>Email:
-            <?php echo $user['email']; ?>
+            <?= $user['email']; ?>
         </li>
         <li>School:
-            <?php echo $user['school']; ?>
+            <?= $user['school']; ?>
         </li>
         <li>Grade:
-            <?php echo $user['grade']; ?>
+            <?= $user['grade']; ?>
         </li>
     </ul>
 
     <h3>
-        <?php echo checkUserAge($user['age']) ?>
+        <?= checkUserAge($user['age']) ?>
     </h3>
 
     <?php $gradeResult = checkUserGrade($user['grade']); ?>
-    <h4 style="color: <?php echo $gradeResult[1] ?>;">
-        <?php echo $gradeResult[0]; ?>
+    <h4 style="color: <?= $gradeResult[1] ?>;">
+        <?= $gradeResult[0]; ?>
     </h4>
 
     <h4> You live in the
-        <?php echo getUserCountry($user['country']) ?>.
+        <?= getUserCountry($user['country']) ?>.
     </h4>
 
     <h3>List of Cars</h3>
