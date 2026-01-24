@@ -56,6 +56,9 @@ $buttonConfig = [
             'subtitle' => $pageConfig['description'] ?? ''
         ];
         include 'components/page-header.php';
+        session_start();
+        $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+        session_destroy();
         ?>
 
         <form action="" method="POST">
