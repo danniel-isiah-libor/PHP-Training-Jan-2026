@@ -4,6 +4,9 @@
 <?php
 $title = "Register";
 require "./components/head.php";
+
+session_start();
+$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
 ?>
 
 <body class="h-full">
@@ -14,7 +17,7 @@ require "./components/head.php";
         </div>
 
         <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-            <form action="#" method="POST" class="space-y-6">
+            <form action="/controllers/register.php" method="POST" class="space-y-6">
                 <?php
                 $attribute = [
                     'label' => "First Name",
