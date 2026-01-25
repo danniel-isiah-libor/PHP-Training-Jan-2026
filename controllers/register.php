@@ -1,6 +1,6 @@
 <?php
 
-require_once "./controllers/oop/Register.php";
+require_once "./oop/Register.php";
 
 $class = new Register();
 

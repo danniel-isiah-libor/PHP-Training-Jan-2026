@@ -10,20 +10,28 @@ class Register
 
     public function __construct()
     {
-        $this->firstName = htmlspecialchars($_POST['first_name']);
-        $this->lastName = htmlspecialchars($_POST['last_name']);
-        $this->email = htmlspecialchars($_POST['email']);
-        $this->password = htmlspecialchars($_POST['password']);
-        $this->confirmPassword = htmlspecialchars($_POST['confirm_password']);
+        // Start session if not already started
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
 
-        $this->validateFields();
+        // Validate request method
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header("Location: ../register.php");
+            exit();
+        }
 
-        session_start();
+        $this->firstName = htmlspecialchars($_POST['first_name'] ?? '');
+        $this->lastName = htmlspecialchars($_POST['last_name'] ?? '');
+        $this->email = htmlspecialchars($_POST['email'] ?? '');
+        $this->password = htmlspecialchars($_POST['password'] ?? '');
+        $this->confirmPassword = htmlspecialchars($_POST['confirm_password'] ?? '');
     }
 
-    private function validateFields()
+    public function validateFields()
     {
         $this->errors = [];
+
         if (empty($this->firstName)) {
             $this->errors['firstName'] = "First name is required.";
         } elseif (!preg_match("/^[a-zA-Z\s'-]+$/", $this->firstName)) {
@@ -66,23 +74,19 @@ class Register
 
     public function save()
     {
-        $this->authenticate();
-    }
+        // Validate fields first
+        $this->validateFields();
 
-    private function authenticate()
-    {
-        // Authentication logic here
-    }
-    public function __destruct()
-    {
+        // Logic to save to database...
+
         $_SESSION['user'] = [
-            'firstName' => $this->firstName,
-            'lastName' => $this->lastName,
+            'first_name' => $this->firstName,
+            'last_name' => $this->lastName,
             'fullName' => $this->firstName . " " . $this->lastName,
             'email' => $this->email
         ];
 
-        header("Location: /profile.php");
-        die();
+        header("Location: ../profile.php");
+        exit();
     }
 }
