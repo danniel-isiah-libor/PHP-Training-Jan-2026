@@ -15,9 +15,13 @@ class Register
         $this->email = htmlspecialchars($_POST['email']);
         $this->password = htmlspecialchars($_POST['password']);
         $this->confirmPassword = htmlspecialchars($_POST['confirm_password']);
+
+        $this->validateFields();
+
+        session_start();
     }
 
-    public function validateFields()
+    private function validateFields()
     {
         $this->errors = [];
         if (empty($this->firstName)) {
@@ -60,11 +64,17 @@ class Register
         return true;
     }
 
-    public function register()
+    public function save()
     {
+        $this->authenticate();
+    }
 
-        session_start();
-
+    private function authenticate()
+    {
+        // Authentication logic here
+    }
+    public function __destruct()
+    {
         $_SESSION['user'] = [
             'firstName' => $this->firstName,
             'lastName' => $this->lastName,
@@ -73,12 +83,6 @@ class Register
         ];
 
         header("Location: /profile.php");
-        exit();
+        die();
     }
-}
-
-$class = new Register();
-$message = $class->validateFields();
-if ($message) {
-    $class->register();
 }
