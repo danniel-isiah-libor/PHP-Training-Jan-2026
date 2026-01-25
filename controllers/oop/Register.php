@@ -1,4 +1,8 @@
 <?php
+
+/**
+ * Register class to handle user registration
+ */
 class Register
 {
     private $firstName;
@@ -8,6 +12,9 @@ class Register
     private $confirmPassword;
     private $errors = [];
 
+    /**
+     * Constructor to initialize registration data
+     */
     public function __construct()
     {
         // Start session if not already started
@@ -28,6 +35,9 @@ class Register
         $this->confirmPassword = htmlspecialchars($_POST['confirm_password'] ?? '');
     }
 
+    /**
+     * Validate registration fields
+     */
     public function validateFields()
     {
         $this->errors = [];
@@ -72,6 +82,9 @@ class Register
         return true;
     }
 
+    /**
+     * Save user data
+     */
     public function save()
     {
         // Validate fields first
