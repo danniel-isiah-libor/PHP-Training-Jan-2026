@@ -1,22 +1,7 @@
 <?php
 
-$email = $_POST['email'] ?? '';
-$password = $_POST['password'] ?? '';
+require_once "./oop/Login.php";
 
-$errors = [];
+$class = new Login();
 
-validateFields();
-
-function validateFields()
-{
-    global $email, $password, $errors;
-
-    if (!isset($email) || empty($email)) {
-        $errors['email'] = "Invalid credentials.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors['email'] = "Invalid credentials.";
-    }
-    if (!isset($password) || empty($password)) {
-        $errors['password'] = "Invalid credentials.";
-    };
-}
+$class->authenticate();
