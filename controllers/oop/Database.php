@@ -19,8 +19,6 @@ abstract class Database
 
         if ($this->sql->connect_error) {
             die("Connection failed: " . $this->sql->connect_error);
-        } else {
-            echo "Connected successfully";
         }
     }
 
