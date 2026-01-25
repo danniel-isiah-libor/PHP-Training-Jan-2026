@@ -2,7 +2,7 @@
 
 use App\Controllers\Database;
 
-require_once __DIR__ . "/controllers/oop/Database.php";
+require_once __DIR__ . "/Database.php";
 
 class TestConnection extends Database
 {
