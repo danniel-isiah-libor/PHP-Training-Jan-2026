@@ -1,5 +1,7 @@
 <?php
 
+namespace oop;
+
 require_once "./User.php";
 
 $class = new User();

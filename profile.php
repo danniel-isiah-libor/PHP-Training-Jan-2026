@@ -11,7 +11,8 @@ $user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 
 <body>
     <ul>
-        <li>Name: <?php echo $user['fullName']; ?></li>
+        <li>ID: <?php echo $user['id'] ?></li>
+        <li>Name: <?php echo $user['first_name'] . " " . $user['last_name'] ?></li>
         <li>Email: <?php echo $user['email']; ?></li>
     </ul>
 </body>
