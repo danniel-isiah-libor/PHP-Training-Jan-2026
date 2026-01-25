@@ -2,6 +2,10 @@
 
 require "./Profile.php";
 
+namespace OOP;
+
+use OOP\Profile;
+
 class User extends Profile
 {
     function getUser()

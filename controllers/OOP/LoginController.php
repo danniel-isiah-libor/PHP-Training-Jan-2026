@@ -1,4 +1,7 @@
 <?php
+
+namespace OOP;
+
 if ($_SERVER['REQUEST_METHOD'] !== "POST") {
     header("Location: ../../404.php");
     die();
@@ -6,6 +9,8 @@ if ($_SERVER['REQUEST_METHOD'] !== "POST") {
 
 class LoginController
 {
+    const LOGIN_PAGE = "../login.php";
+
     private $email;
     private $password;
     private $errors;
@@ -30,7 +35,7 @@ class LoginController
             $_SESSION['errors'] = $this->errors;
             $_SESSION['old'] = $_POST;
 
-            header("Location: ../login.php");
+            header("Location: " . self::LOGIN_PAGE);
             die(); // exit();
         } else {
             $_SESSION['user'] = [

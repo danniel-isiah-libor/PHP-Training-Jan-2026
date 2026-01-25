@@ -1,4 +1,7 @@
 <?php
+
+namespace OOP;
+
 class Profile
 {
     function getProfile()
