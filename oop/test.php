@@ -29,6 +29,8 @@
 
 require_once '../oop/User.php';
 
+use oop\User;
+
 $class = new User();
 
 $data = $class->getProfile();
