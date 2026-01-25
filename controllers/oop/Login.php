@@ -2,10 +2,12 @@
 
 namespace App\Controllers;
 
+use App\Controllers\Database;
+
 /**
  * Login class to handle user authentication
  */
-class Login
+class Login extends Database
 {
     const LOGIN_PAGE = "../login.php";
 
@@ -20,6 +22,8 @@ class Login
     {
         $this->email = htmlspecialchars($_POST['email'] ?? '');
         $this->password = htmlspecialchars($_POST['password'] ?? '');
+
+        parent::__construct();
     }
 
     /**
@@ -45,6 +49,8 @@ class Login
             header("Location: " . self::LOGIN_PAGE);
             die(); // exit();
         }
+
+        
     }
 
     /**
@@ -52,6 +58,6 @@ class Login
      */
     public function authenticate()
     {
-        //
+
     }
 }
