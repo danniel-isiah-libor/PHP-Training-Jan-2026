@@ -8,8 +8,8 @@ require "./components/head.php";
 
 if (isset($_SESSION['user'])) {
     $user = $_SESSION['user'];
-    $firstName = $user['first-name'];
-    $lastName = $user['last-name'];
+    $firstName = $user['first_name'];
+    $lastName = $user['last_name'];
     $email = $user['email'];
     unset($_SESSION['user']);
 } else {

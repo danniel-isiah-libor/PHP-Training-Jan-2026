@@ -2,6 +2,10 @@
 
 namespace OOP;
 
+require "./OOP/User.php";
+
+use OOP\User;
+
 if ($_SERVER['REQUEST_METHOD'] !== "POST") {
     header("Location: ../../404.php");
     die();
@@ -39,25 +43,28 @@ class RegisterController
             $_SESSION['errors'] = $this->errors;
             $_SESSION['old'] = $_POST;
 
+
             header("Location: ../register.php");
             die(); // exit();
         } else {
-            $_SESSION['user'] = [
-                "first-name" => $this->firstName,
-                "last-name" => $this->lastName,
-                "email" => $this->email,
-            ];
-
-            header("Location: ../home.php");
+            $this->save();
         }
     }
 
     function save()
     {
+        $hashedPassword = password_hash($this->password, PASSWORD_DEFAULT);
+        $user = new User;
+        $user->store($this->firstName, $this->lastName, $this->email, $hashedPassword);
         $this->authenticate();
     }
 
-    private function authenticate() {}
+    private function authenticate()
+    {
+        $user = new User;
+        $user->read($this->email);
+        header("Location: ../home.php");
+    }
 
     private function isValidated(): bool
     {
@@ -117,6 +124,7 @@ class RegisterController
             $this->errors['confirm-password'] = "Passwords do not match.";
         }
     }
+
     public function __destruct()
     {
         $this->startSession();
