@@ -7,7 +7,8 @@ const title = "Register";
 require "./components/head.php";
 
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
-unset($_SESSION['errors']);
+$old = isset($_SESSION['old']) ? $_SESSION['old'] : [];
+unset($_SESSION['errors'], $_SESSION['old']);
 ?>
 
 <body class="h-full">
@@ -24,7 +25,8 @@ unset($_SESSION['errors']);
                     <div class="w-full">
                         <label for="first-name" class="block text-sm/6 font-medium text-gray-100">First Name</label>
                         <div class="mt-2">
-                            <input id="first-name" type="text" name="first-name" autocomplete="first-name"
+                            <input id="first-name" type="text" name="first-name"
+                                value="<?= htmlspecialchars($old['first-name'] ?? '') ?>" autocomplete="first-name"
                                 class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" />
 
                             <p class="text-xs text-red-600">
@@ -39,7 +41,8 @@ unset($_SESSION['errors']);
                     <div class="w-full">
                         <label for="last-name" class="block text-sm/6 font-medium text-gray-100">Last Name</label>
                         <div class="mt-2">
-                            <input id="last-name" type="text" name="last-name" autocomplete="last-name"
+                            <input id="last-name" type="text" name="last-name"
+                                value="<?= htmlspecialchars($old['last-name'] ?? '') ?>" autocomplete="last-name"
                                 class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" />
                             <p class="text-xs text-red-600">
                                 <?php
