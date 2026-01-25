@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-require_once "./controllers/oop/Database.php";
+use App\Controllers\Database;
 
 /**
  * Register class to handle user registration
@@ -31,6 +31,9 @@ class Register extends Database
             header("Location: ../register.php");
             exit();
         }
+
+        // Initialize parent (Database) constructor
+        parent::__construct();
 
         $this->firstName = htmlspecialchars($_POST['first_name'] ?? '');
         $this->lastName = htmlspecialchars($_POST['last_name'] ?? '');
