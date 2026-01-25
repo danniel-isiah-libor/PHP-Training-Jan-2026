@@ -1,0 +1,91 @@
+<?php
+
+class Register
+{
+    private $firstName, $lastName, $email, $password, $confirmPassword, $errors;
+
+    public function __construct()
+    {
+        // if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        //     header("Location: /404.php");
+        //     die();
+        // }
+
+        session_start();
+
+        $this->firstName = htmlspecialchars($_POST['firstName']); // alpha and required
+        $this->lastName = htmlspecialchars($_POST['lastName']); // alpha and required
+        $this->email = htmlspecialchars($_POST['email']); // email format and required
+        $this->password = htmlspecialchars($_POST['password']); // required min and max with num
+        $this->confirmPassword = htmlspecialchars($_POST['confirmPassword']); // match password
+
+        $this->errors = [];
+
+        $this->validateFields();
+    }
+
+    private function validateFields()
+    {
+        if (!isset($this->firstName) || empty($this->firstName)) {
+            $this->errors['firstName'] = "First Name is required.";
+        } else if (!preg_match("/^[a-zA-Z]+$/", $this->firstName)) {
+            $this->errors['firstName'] = "First Name must contain only letters.";
+        }
+
+        if (!isset($this->lastName) || empty($this->lastName)) {
+            $this->errors['lastName'] = "Last Name is required.";
+        } else if (!preg_match("/^[a-zA-Z]+$/", $this->lastName)) {
+            $this->errors['lastName'] = "Last Name must contain only letters.";
+        }
+
+        if (!isset($this->email) || empty($this->email)) {
+            $this->errors['email'] = "Email is required.";
+        } else if (!filter_var($this->email, FILTER_VALIDATE_EMAIL)) {
+            $this->errors['email'] = "Email is not valid.";
+        }
+
+        if (!isset($this->password) || empty($this->password)) {
+            $this->errors['password'] = "Password is required.";
+        } else if (strlen($this->password) < 8 || strlen($this->password) > 12) {
+            $this->errors['password'] = "Password must be between 8 and 12 characters.";
+        } else if (!preg_match("/[0-9]/", $this->password)) {
+            $this->errors['password'] = "Password must contain at least one number.";
+        }
+
+        if ($this->password !== $this->confirmPassword) {
+            $this->errors['confirmPassword'] = "Passwords do not match.";
+        }
+
+        if (!empty($this->errors)) {
+            $_SESSION['errors'] = $this->errors;
+
+            header("Location: /register.php");
+            die(); // exit();
+        }
+    }
+
+    public function save()
+    {
+        // saving....
+
+        $this->authenticate();
+    }
+
+    private function authenticate()
+    {
+        // authenticating....
+    }
+
+    public function __destruct()
+    {
+        $_SESSION['user'] = [
+            'firstName' => $this->firstName,
+            'lastName' => $this->lastName,
+            'fullName' => $this->firstName . " " . $this->lastName,
+            'email' => $this->email
+        ];
+
+        header("Location: /profile.php");
+        die(); // exit();
+    }
+}
