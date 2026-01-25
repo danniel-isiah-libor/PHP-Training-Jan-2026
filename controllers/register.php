@@ -16,7 +16,6 @@ $errors = [];
 
 validateFields();
 
-
 // Saving user to database logic goes here
 
 // Session...
@@ -72,4 +71,21 @@ function validateFields()
         header("Location: ../register.php");
         die();
     }
+}
+
+function redirection()
+{
+    global $firstName, $lastName, $email;
+
+    session_start();
+
+    $_SESSION['user'] = [
+        'firstName' => $firstName,
+        'lastName' => $lastName,
+        'fullName' => $firstName . " " . $lastName,
+        'email' => $email
+    ];
+
+    header("Location: /profile.php");
+    die(); // exit();
 }

@@ -86,7 +86,9 @@ $buttonConfig = [
 
         session_start();
         $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
-        session_destroy();
+        $oldInput = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : [];
+        unset($_SESSION['errors']);
+        unset($_SESSION['old_input']);
         ?>
 
         <form action="controllers/register.php" method="POST">
@@ -95,6 +97,19 @@ $buttonConfig = [
                 <?php
                 // Render form fields using associative arrays
                 foreach ($formFields as $field) {
+                    // Pass error for this field
+                    $fieldError = null;
+                    $errorKey = str_replace('_', '', ucwords($field['name'], '_'));
+                    $errorKey = lcfirst($errorKey);
+                    if (isset($errors[$errorKey])) {
+                        $fieldError = $errors[$errorKey];
+                    }
+
+                    // Pass old input value
+                    if (isset($oldInput[$field['name']])) {
+                        $field['value'] = htmlspecialchars($oldInput[$field['name']]);
+                    }
+
                     include 'components/input-field.php';
                 }
                 ?>
