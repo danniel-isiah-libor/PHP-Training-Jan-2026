@@ -51,7 +51,7 @@ class Login extends Database
     $hashedPassword = md5($this->password);
 
     // Query to check if email and password match
-    $qry = "SELECT id, first_name, last_name, email FROM users WHERE email = '$this->email' AND password = '$hashedPassword'";
+    $qry = "SELECT * FROM users WHERE email = '$this->email' AND password = '$hashedPassword'";
 
     $result = $this->sql->query($qry);
 
@@ -66,7 +66,7 @@ class Login extends Database
       die();
     } else {
       // Login failed
-      $_SESSION['errors']['login'] = 'Invalid email or password';
+      $_SESSION['errors']['password'] = 'Invalid email or password';
       header("Location: /login.php");
       die();
     }
