@@ -22,7 +22,7 @@ $formFields = [
         'type' => 'password',
         'name' => 'password',
         'id' => 'password',
-        'colSpan' => 'col-span-12 md:col-span-6',
+        'colSpan' => 'col-span-12',
         'required' => true,
         'placeholder' => 'Enter your password'
     ]
