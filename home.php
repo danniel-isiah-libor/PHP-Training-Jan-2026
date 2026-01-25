@@ -13,7 +13,8 @@ if (isset($_SESSION['user'])) {
     $email = $user['email'];
     unset($_SESSION['user']);
 } else {
-    header("Location: ./register.php");
+    header("Location: " . ($_SERVER['HTTP_REFERER'] ?? './register.php'));
+    exit;
 }
 ?>
 

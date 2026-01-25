@@ -7,6 +7,10 @@ if ($_SERVER['REQUEST_METHOD'] !== "POST") {
     die();
 }
 
+require "./OOP/User.php";
+
+use OOP\User;
+
 class LoginController
 {
     const LOGIN_PAGE = "../login.php";
@@ -38,20 +42,23 @@ class LoginController
             header("Location: " . self::LOGIN_PAGE);
             die(); // exit();
         } else {
-            $_SESSION['user'] = [
-                "email" => $this->email,
-            ];
-
             header("Location: ../home.php");
         }
     }
 
-    function save()
+
+    private function authenticate()
     {
-        $this->authenticate();
+        $user = new User;
+        $user->read($this->email);
+
+        if (!$_SESSION['user']['id']) {
+            return null;
+        }
+
+        return $user;
     }
 
-    private function authenticate() {}
 
     private function isValidated(): bool
     {
@@ -69,7 +76,7 @@ class LoginController
 
     private function validateEmail(string $email)
     {
-        if (!isset($email) || empty($email)) {
+        if (!isset($email) || empty($email) || !$this->authenticate()) {
             $this->errors['email'] = "Invalid credentials.";
         }
     }
@@ -77,7 +84,7 @@ class LoginController
     private function validatePassword(string $password)
     {
 
-        if (!isset($password) || empty($password)) {
+        if (!isset($password) || empty($password) || !password_verify($password, $_SESSION['user']['password'])) {
             $this->errors['email'] = "Invalid credentials.";
         }
     }

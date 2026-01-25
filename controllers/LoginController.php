@@ -7,4 +7,6 @@ if ($_SERVER['REQUEST_METHOD'] !== "POST") {
 
 require "./OOP/LoginController.php";
 
+use OOP\LoginController;
+
 $login = new LoginController;
