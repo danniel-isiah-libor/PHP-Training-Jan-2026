@@ -1,6 +1,10 @@
 <?php
 
-class Register
+require_once './Database.php';
+
+use oop\Database;
+
+class Register extends Database
 {
     private $firstName,
         $lastName,

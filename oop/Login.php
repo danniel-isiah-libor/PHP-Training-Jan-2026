@@ -2,6 +2,8 @@
 
 class Login
 {
+    const LOGIN_PAGE = '/login.php';
+
     private $email, $password, $errors;
 
     /**
@@ -41,7 +43,7 @@ class Login
 
             $_SESSION['errors'] = $this->errors;
 
-            header("Location: /login.php");
+            header("Location: " . self::LOGIN_PAGE);
             die(); // exit();
         }
     }

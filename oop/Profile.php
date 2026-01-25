@@ -1,10 +1,14 @@
 <?php
 
+namespace oop;
+
 require_once './Company.php';
+
+use oop\Company;
 
 class Profile extends Company
 {
-    protected function getProfile()
+    public function getProfile()
     {
         return [
             'address' => '123 Main St',
