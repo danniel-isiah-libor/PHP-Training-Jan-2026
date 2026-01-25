@@ -1,20 +1,17 @@
+
 <?php
-$email = $_POST['email'];
-$password = $_POST['password'];
 
-$errors = [];
+require_once '../oop/Login.php';
 
-if (isset($email) || empty($email)) {
-    $errors['email'] = "A valid email is required.";
-}
-if (!isset($password) || empty($password)) {
-    $errors['password'] = "Password is required.";
-}
-if (!empty($errors)) {
-    session_start();
+$class = new Login();
 
-    $_SESSION['errors'] = $errors;
+$class->authenticate();
 
-    header("Location: ../login.php");
-    die(); // exit();
-}
+// require_once '../oop/User.php';
+// require_once '../collections/User.php';
+
+// use oop\User as JohnClass;
+// use collections\User as JaneClass;
+
+// $johnClass = new JohnClass; // oop 
+// $janeClass = new JaneClass; // collections
