@@ -25,6 +25,8 @@ abstract class Database
     public function __destruct()
     {
         // Close database connection...
-        $this->sql->close();
+        if ($this->sql) {
+            $this->sql->close();
+        }
     }
-};
+}

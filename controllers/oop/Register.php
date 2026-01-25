@@ -97,15 +97,45 @@ class Register extends Database
         // Validate fields first
         $this->validateFields();
 
-        // Logic to save to database...
+        // Prepare the INSERT statement
+        $query = "INSERT INTO users (first_name, last_name, email, password, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())";
 
-        $_SESSION['user'] = [
-            'first_name' => $this->firstName,
-            'last_name' => $this->lastName,
-            'fullName' => $this->firstName . " " . $this->lastName,
-            'email' => $this->email
-        ];
+        $statement = $this->sql->prepare($query);
 
+        if (!$statement) {
+            die("Prepare failed: " . $this->sql->error);
+        }
+
+        // Hash the password for security
+        $hashedPassword = password_hash($this->password, PASSWORD_DEFAULT);
+
+        // Bind parameters: s = string (4 strings)
+        $statement->bind_param("ssss", $this->firstName, $this->lastName, $this->email, $hashedPassword);
+
+        // Execute and check for success
+        if ($statement->execute()) {
+            $_SESSION['user'] = [
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'fullName' => $this->firstName . " " . $this->lastName,
+                'email' => $this->email
+            ];
+
+            header("Location: ../profile.php");
+            exit();
+        } else {
+            die("Execute failed: " . $statement->error);
+        }
+    }
+
+    public function authenticate()
+    {
+        $query = "SELECT * FROM users WHERE email = '" . $this->email . "' LIMIT 1";
+        $result = $this->sql->query($query);
+
+        $user = $result->fetch_assoc();
+
+        $_SESSION['user'] = $user;
         header("Location: ../profile.php");
         exit();
     }
