@@ -1,9 +1,13 @@
 <?php
 
+namespace App\Controllers;
+
+require_once "./controllers/oop/Database.php";
+
 /**
  * Register class to handle user registration
  */
-class Register
+class Register extends Database
 {
     private $firstName;
     private $lastName;

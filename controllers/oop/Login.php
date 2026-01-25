@@ -1,10 +1,14 @@
 <?php
 
+namespace App\Controllers;
+
 /**
  * Login class to handle user authentication
  */
 class Login
 {
+    const LOGIN_PAGE = "../login.php";
+
     private $email;
     private $password;
     private $errors = [];
@@ -33,6 +37,14 @@ class Login
         if (!isset($this->password) || empty($this->password)) {
             $this->errors['password'] = "Invalid credentials.";
         };
+        if (!empty($this->errors)) {
+            session_start();
+
+            $_SESSION['errors'] = $this->errors;
+
+            header("Location: " . self::LOGIN_PAGE);
+            die(); // exit();
+        }
     }
 
     /**

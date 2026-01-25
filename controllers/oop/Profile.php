@@ -1,8 +1,13 @@
 <?php
 
-class Profile
+namespace App\Controllers;
+
+require_once "./controllers/oop/Database.php";
+require_once "./controllers/oop/UserInterface.php";
+
+class Profile extends Database implements UserInterface
 {
-    protected function getProfile()
+    public function getUser()
     {
         return [
             'address' => '123 Main St.',
