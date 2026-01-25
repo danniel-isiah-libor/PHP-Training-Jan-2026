@@ -9,6 +9,10 @@ require "./components/head.php";
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
 $old = isset($_SESSION['old']) ? $_SESSION['old'] : [];
 unset($_SESSION['errors'], $_SESSION['old']);
+
+if (isset($_SESSION['user'])) {
+    header("Location: ./home.php");
+}
 ?>
 
 <body class="h-full">

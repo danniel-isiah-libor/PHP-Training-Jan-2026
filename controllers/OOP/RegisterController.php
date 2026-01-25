@@ -66,6 +66,13 @@ class RegisterController
         header("Location: ../home.php");
     }
 
+    private function emailExists(string $email): bool
+    {
+        $user = new User;
+        $user->read($email);
+        return  $_SESSION['user']['id'] !== null;
+    }
+
     private function isValidated(): bool
     {
 
@@ -106,6 +113,8 @@ class RegisterController
             $this->errors['email'] = "Email is required.";
         } else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->errors['email'] = "Email is not valid.";
+        } else if ($this->emailExists($this->email)) {
+            $this->errors['email'] = "Email already exists.";
         }
     }
 

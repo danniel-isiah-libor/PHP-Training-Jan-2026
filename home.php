@@ -11,7 +11,6 @@ if (isset($_SESSION['user'])) {
     $firstName = $user['first_name'];
     $lastName = $user['last_name'];
     $email = $user['email'];
-    unset($_SESSION['user']);
 } else {
     header("Location: " . ($_SERVER['HTTP_REFERER'] ?? './register.php'));
     exit;
@@ -75,7 +74,7 @@ if (isset($_SESSION['user'])) {
                                         profile</a>
                                     <a href="#"
                                         class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden">Settings</a>
-                                    <a href="#"
+                                    <a href="./logout.php"
                                         class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden">Sign
                                         out</a>
                                 </el-menu>
@@ -144,7 +143,7 @@ if (isset($_SESSION['user'])) {
                             profile</a>
                         <a href="#"
                             class="block rounded-md px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white">Settings</a>
-                        <a href="#"
+                        <a href="./logout.php"
                             class="block rounded-md px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white">Sign
                             out</a>
                     </div>
