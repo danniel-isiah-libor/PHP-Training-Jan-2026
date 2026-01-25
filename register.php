@@ -3,7 +3,6 @@
 
 <?php
 $title = "Register";
-
 require "./components/head.php";
 
 session_start();

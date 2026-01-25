@@ -3,7 +3,6 @@
 
 <?php
 $title = "Login";
-
 require "./components/head.php";
 
 session_start();
