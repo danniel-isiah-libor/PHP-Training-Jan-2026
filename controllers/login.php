@@ -1,44 +1,7 @@
 <?php
 
-$email = htmlspecialchars($_POST['email']);
-$password = htmlspecialchars($_POST['password']);
+require_once '../oop/Login.php';
 
-$errors = [];
+$class = new Login();
 
-validateFields();
-
-// TODO: authentication...
-// authenticate();
-
-
-
-
-
-
-
-
-
-
-function validateFields()
-{
-    global $email, $password, $errors;
-
-    if (
-        !isset($email) ||
-        empty($email) ||
-
-        !isset($password) ||
-        empty($password)
-    ) {
-        $errors['email'] = "Invalid credentials.";
-    }
-
-    if (!empty($errors)) {
-        session_start();
-
-        $_SESSION['errors'] = $errors;
-
-        header("Location: /login.php");
-        die(); // exit();
-    }
-}
+$class->authenticate();

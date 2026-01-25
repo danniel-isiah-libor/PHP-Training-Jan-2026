@@ -2,8 +2,16 @@
 
 class Register
 {
-    private $firstName, $lastName, $email, $password, $confirmPassword, $errors;
+    private $firstName,
+        $lastName,
+        $email,
+        $password,
+        $confirmPassword,
+        $errors;
 
+    /**
+     * This creates a new class instance.
+     */
     public function __construct()
     {
         // if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -24,6 +32,11 @@ class Register
         $this->validateFields();
     }
 
+    /**
+     * Validates the input fields.
+     * Collects errors if any field is invalid.
+     * Redirects to register page if there are errors.
+     */
     private function validateFields()
     {
         if (!isset($this->firstName) || empty($this->firstName)) {
@@ -64,6 +77,9 @@ class Register
         }
     }
 
+    /**
+     * Saves the user.
+     */
     public function save()
     {
         // saving....
@@ -71,11 +87,17 @@ class Register
         $this->authenticate();
     }
 
+    /**
+     * Authenticates the user.
+     */
     private function authenticate()
     {
         // authenticating....
     }
 
+    /**
+     * Redirects to profile page upon destruction.
+     */
     public function __destruct()
     {
         $_SESSION['user'] = [
