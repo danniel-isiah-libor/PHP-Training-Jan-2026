@@ -1,32 +1,84 @@
 <?php
-
 class Register
 {
+    private $firstName;
+    private $lastName;
+    private $email;
+    private $password;
+    private $confirmPassword;
+    private $errors = [];
 
-    /**
-     * THIS IS A CONTSTRUCTOR 
-     */
-    function __construct()
+    public function __construct()
     {
-        echo "This is a constructor <br />";
+        $this->firstName = htmlspecialchars($_POST['first_name']);
+        $this->lastName = htmlspecialchars($_POST['last_name']);
+        $this->email = htmlspecialchars($_POST['email']);
+        $this->password = htmlspecialchars($_POST['password']);
+        $this->confirmPassword = htmlspecialchars($_POST['confirm_password']);
     }
 
-    /**
-     * THIS IS A STORE 
-     */
-    function store()
+    public function validateFields()
     {
-        echo "This is a store method <br />";
+        $this->errors = [];
+        if (empty($this->firstName)) {
+            $this->errors['firstName'] = "First name is required.";
+        } elseif (!preg_match("/^[a-zA-Z\s'-]+$/", $this->firstName)) {
+            $this->errors['firstName'] = "First name can only contain letters, spaces, hyphens, and apostrophes.";
+        }
+
+        if (empty($this->lastName)) {
+            $this->errors['lastName'] = "Last name is required.";
+        } elseif (!preg_match("/^[a-zA-Z\s'-]+$/", $this->lastName)) {
+            $this->errors['lastName'] = "Last name can only contain letters, spaces, hyphens, and apostrophes.";
+        }
+
+        if (empty($this->email)) {
+            $this->errors['email'] = "Email is required.";
+        } elseif (!filter_var($this->email, FILTER_VALIDATE_EMAIL)) {
+            $this->errors['email'] = "Invalid email format.";
+        }
+
+        if (empty($this->password)) {
+            $this->errors['password'] = "Password is required.";
+        } elseif (strlen($this->password) < 6) {
+            $this->errors['password'] = "Password must be at least 6 characters long.";
+        } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/", $this->password)) {
+            $this->errors['password'] = "Password must contain at least one uppercase letter, one lowercase letter, and one number.";
+        }
+
+        if ($this->password !== $this->confirmPassword) {
+            $this->errors['confirmPassword'] = "Passwords do not match.";
+        }
+
+        if (!empty($this->errors)) {
+            $_SESSION['errors'] = $this->errors;
+            $_SESSION['old_input'] = $_POST;
+            header("Location: ../register.php");
+            die();
+        }
+
+        return true;
     }
 
-    /**
-     * THIS IS A DESTRUCTOR 
-     */
-    function __destruct()
+    public function register()
     {
-        echo "This is a destructor <br />";
+
+        session_start();
+
+        $_SESSION['user'] = [
+            'firstName' => $this->firstName,
+            'lastName' => $this->lastName,
+            'fullName' => $this->firstName . " " . $this->lastName,
+            'email' => $this->email
+        ];
+
+        header("Location: /profile.php");
+        exit();
     }
 }
 
 $class = new Register();
-$class->store();
+$message = $class->validateFields();
+if ($message) {
+    $class->register();
+}
