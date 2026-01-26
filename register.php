@@ -12,7 +12,7 @@ if (isset($_SESSION['user'])) {
 }
 
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
-session_destroy();
+$_SESSION['errors'] = [];
 ?>
 
 <body class="h-full">

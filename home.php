@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-gray-900">
+<html lang="en" class="h-full bg-white-800">
 
 <?php
 $title = "Home";
-require __DIR__ . "/components/head.php";
+require_once "./components/head.php";
 ?>
 
 <body class="h-full">
@@ -13,7 +13,7 @@ require __DIR__ . "/components/head.php";
         $attribute = [
             'title' => $title
         ];
-        require __DIR__ . "/components/header.php";
+        require_once "./components/header.php";
         ?>
 
         <main>
