@@ -17,6 +17,7 @@ error_reporting(E_ALL);
 
 try {
     $post = new \oop\Post(); // instantiate Post
+    var_dump($post);
     $post->create();          // call create() to save data
 } catch (Exception $e) {
     die("Error: " . $e->getMessage());
