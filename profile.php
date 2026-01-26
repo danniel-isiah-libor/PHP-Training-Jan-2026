@@ -133,19 +133,62 @@ $currentPage = basename(__FILE__, '.php');
             class="relative bg-gray-800 after:pointer-events-none after:absolute after:inset-x-0 after:inset-y-0 after:border-y after:border-white/10">
             <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                 <h1 class="text-3xl font-bold tracking-tight text-white">
-                    <?= title ?>
+                    <?= $firstName . " " . "$lastName" ?>
                 </h1>
+                <p class="text-xs text-gray-400">
+                    <?= $email ?>
+                </p>
             </div>
         </header>
         <main>
             <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 text-white">
-                <p>Name:
-                    <?= $firstName . " " . "$lastName" ?>
-                </p>
-                <p>Email:
-                    <?= $email ?>
-                </p>
-            </div>
+
+                <h2 class="text-3xl font-bold tracking-tight text-white">Your Posts</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+                    <?php
+                    require "./controllers/OOP/Database.php";
+
+                    use OOP\Database;
+
+                    $db = new Database;
+                    $conn = $db->connect();
+
+                    $sql = "SELECT posts.*, users.first_name, users.last_name, users.email FROM posts LEFT JOIN users ON posts.user_id = users.id WHERE users.id = ? ORDER BY posts.created_at DESC";
+
+                    $stmt = $conn->prepare($sql);
+                    $stmt->bind_param("s", $_SESSION['user']['id']);
+                    $stmt->execute();
+                    $result = $stmt->get_result();
+                    $posts = $result->fetch_all(MYSQLI_ASSOC);
+
+                    $conn->close();
+
+                    foreach ($posts as $post):
+
+                        $maxLength = 300;
+                        if (strlen($post['body']) > $maxLength) {
+                            $post['body'] = substr($post['body'], 0, $maxLength) . "...";
+                        }
+                    ?>
+                        <a href="./post.php?id=<?= $post['id'] ?>"
+                            class="flex flex-col group bg-gray-800 px-5 py-3 gap-3 rounded-md cursor-pointer hover:shadow-xs hover:shadow-indigo-500">
+                            <input type="text" class="hidden">
+                            <div class="flex flex-col">
+                                <h1 class="font-bold text-lg group-hover:text-indigo-500">
+                                    <?= $post['title']; ?>
+                                </h1>
+                                <p class="text-xs/tight text-gray-400">
+                                    <?= $post['first_name'] . " " . $post['last_name']; ?>
+                                </p>
+                            </div>
+                            <p>
+                                <?= $post['body']; ?>
+                            </p>
+                        </a>
+                    <?php endforeach; ?>
+
+                </div>
         </main>
     </div>
 
