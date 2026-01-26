@@ -123,7 +123,18 @@ class Post extends Database
 
     public function delete()
     {
-        //
+        $id = $_GET['id'];
+
+        $query = "DELETE FROM posts WHERE id = '$id'";
+
+        $result = $this->sql->query($query);
+
+        if (!$result) {
+            die("Error deleting post: " . $this->sql->error);
+        } else {
+            header('Location: /home.php');
+            die();
+        }
     }
 
     public function __destruct()
