@@ -11,7 +11,7 @@ $old = isset($_SESSION['old']) ? $_SESSION['old'] : [];
 unset($_SESSION['errors'], $_SESSION['old']);
 
 if (isset($_SESSION['user'])) {
-    header("Location: ./home.php");
+    header("Location: " . ($_SERVER['HTTP_REFERER'] ?? './home.php'));
 }
 ?>
 

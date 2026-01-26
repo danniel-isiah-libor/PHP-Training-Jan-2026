@@ -9,10 +9,18 @@ require "./components/head.php";
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
 $old = isset($_SESSION['old']) ? $_SESSION['old'] : [];
 
+// Store the intended URL if user is not logged in and this is the first visit
+if (!isset($_SESSION['user']) && !isset($_SESSION['errors']) && isset($_SERVER['HTTP_REFERER'])) {
+    $_SESSION['intended_url'] = $_SERVER['HTTP_REFERER'];
+}
+
 unset($_SESSION['errors'], $_SESSION['old']);
 
 if (isset($_SESSION['user'])) {
-    header("Location: ./home.php");
+    // Check if there's a stored redirect URL from when user clicked login
+    $redirectUrl = $_SESSION['intended_url'] ?? ($_SERVER['HTTP_REFERER'] ?? './home.php');
+    unset($_SESSION['intended_url']); // Clean up
+    header("Location: " . $redirectUrl);
     die();
 }
 

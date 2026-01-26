@@ -42,7 +42,10 @@ class LoginController
             header("Location: " . self::LOGIN_PAGE);
             die(); // exit();
         } else {
-            header("Location: ../home.php");
+            // Check if there's a stored redirect URL from when user clicked login
+            $redirectUrl = $_SESSION['intended_url'] ?? '../home.php';
+            unset($_SESSION['intended_url']); // Clean up the session
+            header("Location: " . $redirectUrl);
         }
     }
 

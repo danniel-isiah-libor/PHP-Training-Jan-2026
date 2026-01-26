@@ -15,6 +15,8 @@ if (isset($_SESSION['user'])) {
     header("Location: " . ($_SERVER['HTTP_REFERER'] ?? './register.php'));
     exit;
 }
+
+$currentPage = basename(__FILE__, '.php');
 ?>
 
 <body class="h-full">
@@ -27,21 +29,7 @@ if (isset($_SESSION['user'])) {
                             <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
                                 alt="Your Company" class="size-8" />
                         </div>
-                        <div class="hidden md:block">
-                            <div class="ml-10 flex items-baseline space-x-4">
-                                <!-- Current: "bg-gray-950/50 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
-                                <a href="#" aria-current="page"
-                                    class="rounded-md bg-gray-950/50 px-3 py-2 text-sm font-medium text-white">Dashboard</a>
-                                <a href="#"
-                                    class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Team</a>
-                                <a href="#"
-                                    class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Projects</a>
-                                <a href="#"
-                                    class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Calendar</a>
-                                <a href="#"
-                                    class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Reports</a>
-                            </div>
-                        </div>
+                        <?php require "./components/desktop-nav.php" ?>
                     </div>
                     <div class="hidden md:block">
                         <div class="ml-4 flex items-center md:ml-6">
@@ -102,19 +90,7 @@ if (isset($_SESSION['user'])) {
             </div>
 
             <el-disclosure id="mobile-menu" hidden class="block md:hidden">
-                <div class="space-y-1 px-2 pt-2 pb-3 sm:px-3">
-                    <!-- Current: "bg-gray-950/50 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
-                    <a href="#" aria-current="page"
-                        class="block rounded-md bg-gray-950/50 px-3 py-2 text-base font-medium text-white">Dashboard</a>
-                    <a href="#"
-                        class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Team</a>
-                    <a href="#"
-                        class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Projects</a>
-                    <a href="#"
-                        class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Calendar</a>
-                    <a href="#"
-                        class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Reports</a>
-                </div>
+                <?php require "./components/mobile-nav.php"; ?>
                 <div class="border-t border-white/10 pt-4 pb-3">
                     <div class="flex items-center px-5">
                         <div class="shrink-0">
@@ -153,18 +129,57 @@ if (isset($_SESSION['user'])) {
 
         <header
             class="relative bg-gray-800 after:pointer-events-none after:absolute after:inset-x-0 after:inset-y-0 after:border-y after:border-white/10">
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <h1 class="text-3xl font-bold tracking-tight text-white">Dashboard</h1>
+            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 flex items-center">
+                <h1 class="text-3xl font-bold tracking-tight text-white">
+                    <?= title ?>
+                </h1>
+                <a href="./create-post.php"
+                    class="ml-auto rounded-md bg-white px-3 py-1.5 text-sm/6 font-semibold hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Create
+                    Post</a>
             </div>
         </header>
         <main>
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 text-white">
-                <p>Name:
-                    <?= $firstName . " " . "$lastName" ?>
-                </p>
-                <p>Email:
-                    <?= $email ?>
-                </p>
+            <div
+                class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 justify-center text-white grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <?php
+                require "./controllers/OOP/Database.php";
+
+                use OOP\Database;
+
+                $db = new Database;
+                $conn = $db->connect();
+
+                $sql = "SELECT posts.*, users.first_name, users.last_name, users.email FROM posts LEFT JOIN users ON posts.user_id = users.id ORDER BY posts.created_at DESC";
+
+                $result = $conn->query($sql);
+                $posts = $result->fetch_all(MYSQLI_ASSOC);
+
+
+                $conn->close();
+
+                foreach ($posts as $post):
+
+                    $maxLength = 300;
+                    if (strlen($post['body']) > $maxLength) {
+                        $post['body'] = substr($post['body'], 0, $maxLength) . "...";
+                    }
+                ?>
+                    <a href="./post.php?id=<?= $post['id'] ?>"
+                        class="flex flex-col group bg-gray-800 px-5 py-3 gap-3 rounded-md cursor-pointer hover:shadow-xs hover:shadow-indigo-500">
+                        <input type="text" class="hidden">
+                        <div class="flex flex-col">
+                            <h1 class="font-bold text-lg group-hover:text-indigo-500">
+                                <?= $post['title']; ?>
+                            </h1>
+                            <p class="text-xs/tight text-gray-400">
+                                <?= $post['first_name'] . " " . $post['last_name']; ?>
+                            </p>
+                        </div>
+                        <p>
+                            <?= $post['body']; ?>
+                        </p>
+                    </a>
+                <?php endforeach; ?>
             </div>
         </main>
     </div>
