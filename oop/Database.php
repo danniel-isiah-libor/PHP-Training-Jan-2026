@@ -10,10 +10,10 @@ abstract class Database
 
     public function __construct()
     {
-        $serverName = 'localhost';
-        $userName = 'root';
-        $password = '';
-        $dbName = 'blog';
+        $serverName = $_ENV['DB_HOST'];
+        $userName = $_ENV['DB_USERNAME'];
+        $password = $_ENV['DB_PASSWORD'];
+        $dbName = $_ENV['DB_NAME'];
 
         $this->sql = new mysqli($serverName, $userName, $password, $dbName);
 
