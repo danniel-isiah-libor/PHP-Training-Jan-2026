@@ -1,8 +1,0 @@
-{
-    "tabWidth": 4,
-    "singleQuote": true,
-    "trailingComma": "all",
-    "printWidth": 120,
-    "phpVersion": "8.0",
-    "plugins": ["@prettier/plugin-php"]
-}

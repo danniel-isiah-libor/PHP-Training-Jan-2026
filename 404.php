@@ -1,52 +1,24 @@
-<?php
-http_response_code(404);
+<!DOCTYPE html>
+<html lang="en" class="h-full">
 
-$pageConfig = [
-    'title' => '404 - Page Not Found',
-    'description' => 'The page you are looking for does not exist'
-];
+<?php
+$title = "404 Not Found";
+require "./components/head.php";
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <title><?php echo $pageConfig['title']; ?></title>
-</head>
-
-<body class="bg-gray-100">
-    <div class="min-h-screen flex items-center justify-center px-4">
-        <div class="max-w-lg w-full text-center">
-            <div class="mb-8">
-                <h1 class="text-9xl font-bold text-blue-500">404</h1>
-                <div class="text-6xl font-bold text-gray-800 mt-4">Oops!</div>
-            </div>
-
-            <h2 class="text-3xl font-semibold text-gray-800 mb-4">Page Not Found</h2>
-            <p class="text-gray-600 text-lg mb-8">
-                The page you are looking for might have been removed, had its name changed,
-                or is temporarily unavailable.
-            </p>
-
-            <div class="space-y-4">
-                <a href="index.php"
-                    class="inline-block w-full sm:w-auto bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg transition duration-200 shadow-md hover:shadow-lg">
-                    Go to Homepage
-                </a>
-                <button onclick="history.back()"
-                    class="inline-block w-full sm:w-auto bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-8 rounded-lg transition duration-200 shadow-md hover:shadow-lg ml-0 sm:ml-4 mt-4 sm:mt-0">
-                    Go Back
-                </button>
-            </div>
-
-            <div class="mt-12 text-gray-500">
-                <p class="text-sm">Error Code: 404</p>
+<body class="h-full">
+    <main class="grid min-h-full place-items-center bg-gray-900 px-6 py-24 sm:py-32 lg:px-8">
+        <div class="text-center">
+            <p class="text-base font-semibold text-indigo-400">404</p>
+            <h1 class="mt-4 text-5xl font-semibold tracking-tight text-balance text-white sm:text-7xl">Page not found</h1>
+            <p class="mt-6 text-lg font-medium text-pretty text-gray-400 sm:text-xl/8">Sorry, we couldn’t find the page you’re looking for.</p>
+            <div class="mt-10 flex items-center justify-center gap-x-6">
+                <a href="#" class="rounded-md bg-indigo-500 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">Go back home</a>
+                <a href="#" class="text-sm font-semibold text-white">Contact support <span aria-hidden="true">&rarr;</span></a>
             </div>
         </div>
-    </div>
+    </main>
+
 </body>
 
 </html>
