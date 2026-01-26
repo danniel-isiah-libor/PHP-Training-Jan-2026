@@ -62,7 +62,7 @@ class Login extends Database
       // Store user info in session
       $_SESSION['user'] = $user;
 
-      header("Location: /profile.php");
+      header("Location: /home.php");
       die();
     } else {
       // Login failed

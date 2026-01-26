@@ -102,7 +102,7 @@ class Register extends Database
     // authenticating....
     $_SESSION['user'] = $user;
 
-    header("Location: ../../profile.php");
+    header("Location: ../../home.php");
     die(); // exit();
   }
 }

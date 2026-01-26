@@ -2,12 +2,17 @@
 <html lang="en" class="h-full bg-gray-900">
 
 <?php
+session_start();
+
+if (isset($_SESSION['user'])) {
+  header("Location: ../profile.php");
+}
+
 $title = "Register";
 require "./components/head.php";
 
-session_start();
+
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
-session_destroy();
 ?>
 
 <body class="h-full">
