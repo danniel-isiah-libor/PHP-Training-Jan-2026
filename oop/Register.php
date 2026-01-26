@@ -1,5 +1,7 @@
 <?php
 
+namespace oop;
+
 use oop\Database;
 
 class Register extends Database
@@ -16,18 +18,15 @@ class Register extends Database
      */
     public function __construct()
     {
-        // if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        //     header("Location: /404.php");
-        //     die();
-        // }
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
 
-        session_start();
-
-        $this->firstName = htmlspecialchars($_POST['firstName']); // alpha and required
-        $this->lastName = htmlspecialchars($_POST['lastName']); // alpha and required
-        $this->email = htmlspecialchars($_POST['email']); // email format and required
-        $this->password = htmlspecialchars($_POST['password']); // required min and max with num
-        $this->confirmPassword = htmlspecialchars($_POST['confirmPassword']); // match password
+        $this->firstName = htmlspecialchars($_POST['firstName'] ?? ''); // alpha and required
+        $this->lastName = htmlspecialchars($_POST['lastName'] ?? ''); // alpha and required
+        $this->email = htmlspecialchars($_POST['email'] ?? ''); // email format and required
+        $this->password = htmlspecialchars($_POST['password'] ?? ''); // required min and max with num
+        $this->confirmPassword = htmlspecialchars($_POST['confirmPassword'] ?? ''); // match password
 
         $this->errors = [];
 
@@ -105,10 +104,12 @@ class Register extends Database
             $this->firstName,
             $this->lastName,
             $this->email,
-            $password,
+            $password
         );
 
-        $statement->execute();
+        if (!$statement->execute()) {
+            die("Execute failed: " . $statement->error);
+        }
 
         /**
          * shortcut...

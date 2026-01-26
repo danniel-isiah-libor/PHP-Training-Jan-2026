@@ -7,15 +7,16 @@
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
-                        <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
                         <a href="/home.php" aria-current="page" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/home.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Home</a>
                         <a href="/profile.php" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/profile.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Profile</a>
-                        <a href="/controllers/logout.php" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/controllers/logout.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Logout</a>
+                        <a href="/create_post.php" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/create_post.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Create Post</a>
                     </div>
                 </div>
             </div>
             <div class="hidden md:block">
                 <div class="ml-4 flex items-center md:ml-6">
+                    <a href="/controllers/logout.php" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/controllers/logout.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Logout</a>
+
                     <button type="button" class="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
                         <span class="absolute -inset-1.5"></span>
                         <span class="sr-only">View notifications</span>
