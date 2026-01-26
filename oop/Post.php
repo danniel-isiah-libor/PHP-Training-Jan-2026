@@ -100,8 +100,8 @@ class Post extends Database
         }
 
         // Get and sanitize input
-        $this->title = htmlspecialchars($_POST['title'] ?? '');
-        $this->body = $_POST['body'];
+        $this->title = $_POST['title'] ?? '';
+        $this->body = $_POST['body'] ?? '';
 
         // Validate input
         if (!$this->validate()) {
