@@ -18,6 +18,10 @@ require_once "./oop/Post.php";
 $class = new Post();
 $post = $class->show();
 
+if ($post['user_id'] !== $_SESSION['user']['id']) {
+    die("Unauthorized action.");
+}
+
 $errors = (isset($_SESSION['errors'])) ? $_SESSION['errors'] : [];
 unset($_SESSION['errors']); // $_SESSION['errors'] = [];
 ?>

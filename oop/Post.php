@@ -72,7 +72,7 @@ class Post extends Database
     {
         $id = $_GET['id'];
 
-        $query = "SELECT posts.id, posts.title, posts.body, posts.updated_at, users.first_name, users.last_name, users.email 
+        $query = "SELECT posts.id, posts.user_id, posts.title, posts.body, posts.updated_at, users.first_name, users.last_name, users.email 
         FROM posts
         LEFT JOIN users ON posts.user_id = users.id
         WHERE posts.id = '$id' LIMIT 1";
@@ -106,6 +106,12 @@ class Post extends Database
 
     public function update()
     {
+        $post = $this->show();
+
+        if ($post['user_id'] !== $_SESSION['user']['id']) {
+            die("Unauthorized action.");
+        }
+
         $id = $_GET['id'];
 
         $query = "UPDATE posts SET title = '$this->title', body = '$this->body', updated_at = NOW() 
@@ -123,6 +129,12 @@ class Post extends Database
 
     public function delete()
     {
+        $post = $this->show();
+
+        if ($post['user_id'] !== $_SESSION['user']['id']) {
+            die("Unauthorized action.");
+        }
+
         $id = $_GET['id'];
 
         $query = "DELETE FROM posts WHERE id = '$id'";
