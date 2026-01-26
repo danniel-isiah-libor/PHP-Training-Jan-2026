@@ -71,6 +71,28 @@ require_once "./components/head.php";
                     </div>
                 </div>
             </div>
+
+            <?php
+            require __DIR__ . '/vendor/autoload.php';
+
+            use GuzzleHttp\Client;
+
+            $client = new Client();
+
+            $breed = 'beagle';
+
+            $response = $client->request('GET', "https://dog.ceo/api/breed/$breed/images/random");
+
+            $body = $response->getBody();
+
+            $content = $body->getContents();
+
+            $json = json_decode($content);
+
+            $picture = $json->message;
+            ?>
+
+            <img src="<?php echo $picture; ?>">
         </main>
     </div>
 </body>

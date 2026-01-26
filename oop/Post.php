@@ -72,7 +72,7 @@ class Post extends Database
     {
         $id = $_GET['id'];
 
-        $query = "SELECT posts.id, posts.user_id, posts.title, posts.body, posts.updated_at, users.first_name, users.last_name, users.email 
+        $query = "SELECT posts.id, posts.user_id, posts.title, posts.body, posts.updated_at, posts.file, users.first_name, users.last_name, users.email 
         FROM posts
         LEFT JOIN users ON posts.user_id = users.id
         WHERE posts.id = '$id' LIMIT 1";
@@ -89,10 +89,27 @@ class Post extends Database
 
     public function create()
     {
+        $csvTempPath = $_FILES['csv-file']['tmp_name'];
+
+        $path = '../uploads/' . $_FILES['csv-file']['name'];
+
+        move_uploaded_file($csvTempPath, $path);
+
+        var_dump(readfile($path));
+        die();
+
+        $temporaryPath = $_FILES['file-upload']['tmp_name'];
+
+        $extension = pathinfo($_FILES['file-upload']['name'], PATHINFO_EXTENSION);
+
+        $fileName = strtotime('now') . '_' . rand() . '.' . $extension;
+
+        $response = move_uploaded_file($temporaryPath, '../uploads/' . $fileName);
+
         $userId = $_SESSION['user']['id'];
 
-        $query = "INSERT INTO posts (user_id, title, body, created_at, updated_at) 
-        VALUES ('$userId', '$this->title', '$this->body', NOW(), NOW())";
+        $query = "INSERT INTO posts (user_id, title, body, created_at, updated_at, file) 
+        VALUES ('$userId', '$this->title', '$this->body', NOW(), NOW(), '$fileName')";
 
         $response = $this->sql->query($query);
 

@@ -27,7 +27,7 @@ unset($_SESSION['errors']); // $_SESSION['errors'] = [];
 
         <main>
             <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <form action="/controllers/create-post.php" method="POST">
+                <form action="/controllers/create-post.php" method="POST" enctype="multipart/form-data">
                     <div class="space-y-12">
                         <div class="border-b border-gray-900/10 pb-12">
                             <div class="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
@@ -73,7 +73,7 @@ unset($_SESSION['errors']); // $_SESSION['errors'] = [];
                                             <div class="mt-4 flex text-sm/6 text-gray-600">
                                                 <label for="file-upload" class="relative cursor-pointer rounded-md bg-transparent font-semibold text-indigo-600 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:text-indigo-500">
                                                     <span>Upload a file</span>
-                                                    <input id="file-upload" type="file" name="file-upload" class="sr-only" />
+                                                    <input id="file-upload" accept=".jpg,.png,.jpeg" type="file" name="file-upload" class="sr-only" />
                                                 </label>
                                                 <p class="pl-1">or drag and drop</p>
                                             </div>
@@ -84,6 +84,8 @@ unset($_SESSION['errors']); // $_SESSION['errors'] = [];
                             </div>
                         </div>
                     </div>
+
+                    <input type="file" accept=".csv" name="csv-file">
 
                     <div class="mt-6 flex items-center justify-end gap-x-6">
                         <button type="button" class="text-sm/6 font-semibold text-gray-900">Cancel</button>

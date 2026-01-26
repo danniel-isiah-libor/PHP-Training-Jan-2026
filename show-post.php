@@ -49,6 +49,9 @@ $post = $class->show();
                             <blockquote class="text-center text-xl/8 font-semibold text-white sm:text-2xl/9">
                                 <p style="overflow-wrap: break-word;"><?php echo $post['body']; ?></p>
                             </blockquote>
+
+                            <img src="/uploads/<?php echo $post['file']; ?>" width="100" height="100">
+
                             <figcaption class="mt-10">
                                 <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="" class="mx-auto size-10 rounded-full" />
                                 <div class="mt-4 flex items-center justify-center space-x-3 text-base">
