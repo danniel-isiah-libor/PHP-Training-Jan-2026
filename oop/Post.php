@@ -70,7 +70,21 @@ class Post extends Database
 
     public function show()
     {
-        //
+        $id = $_GET['id'];
+
+        $query = "SELECT posts.id, posts.title, posts.body, posts.updated_at, users.first_name, users.last_name, users.email 
+        FROM posts
+        LEFT JOIN users ON posts.user_id = users.id
+        WHERE posts.id = '$id' LIMIT 1";
+
+        $result = $this->sql->query($query);
+
+        if ($result->num_rows < 1) {
+            header("Location: /404.php");
+            die();
+        } else {
+            return $result->fetch_assoc();
+        }
     }
 
     public function create()
@@ -92,7 +106,19 @@ class Post extends Database
 
     public function update()
     {
-        //
+        $id = $_GET['id'];
+
+        $query = "UPDATE posts SET title = '$this->title', body = '$this->body', updated_at = NOW() 
+        WHERE id = '$id'";
+
+        $result = $this->sql->query($query);
+
+        if (!$result) {
+            die("Error updating post: " . $this->sql->error);
+        } else {
+            header('Location: /show-post.php/?id=' . $id);
+            die();
+        }
     }
 
     public function delete()

@@ -42,7 +42,7 @@ require_once "./components/head.php";
                                     </div>
                                     <div class="group relative grow">
                                         <h3 class="mt-3 text-lg/6 font-semibold text-white group-hover:text-gray-300">
-                                            <a href="#">
+                                            <a href="/show-post.php/?id=<?php echo $post['id']; ?>">
                                                 <span class="absolute inset-0"></span>
                                                 <?php echo $post['title']; ?>
                                             </a>
