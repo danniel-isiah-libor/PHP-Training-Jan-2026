@@ -10,7 +10,7 @@ $posts = $postClass->list();
 
 <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center mb-6">
-        <h1 class="text-3xl font-bold text-gray-800">All Posts</h1>
+        <h1 class="text-3xl text-gray-800">All Posts</h1>
     </div>
 
     <?php if (empty($posts)): ?>
@@ -38,19 +38,27 @@ $posts = $postClass->list();
                     <!-- Post Meta -->
                     <div class="px-6 py-3 border-b border-gray-200 bg-gray-50">
                         <div class="flex items-center justify-between text-sm text-gray-600">
-                            <div class="flex items-center space-x-4">
+                            <div class="flex items-center flex-wrap gap-4">
                                 <div class="flex items-center">
                                     <svg class="w-4 h-4 mr-1 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                                     </svg>
-                                    <span class="font-medium">User #<?php echo htmlspecialchars($post['user_id']); ?></span>
+                                    <span class="font-medium"><?php echo htmlspecialchars($post['full_name'] ?? 'Anonymous'); ?></span>
                                 </div>
                                 <div class="flex items-center">
                                     <svg class="w-4 h-4 mr-1 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                     </svg>
-                                    <span><?php echo date('F j, Y', strtotime($post['created_at'])); ?></span>
+                                    <span title="Created at"><?php echo htmlspecialchars($post['created_at']); ?></span>
                                 </div>
+                                <?php if (isset($post['updated_at']) && $post['updated_at'] != $post['created_at']): ?>
+                                    <div class="flex items-center text-orange-600">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                        </svg>
+                                        <span title="Updated at">Updated: <?php echo htmlspecialchars($post['updated_at']); ?></span>
+                                    </div>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>

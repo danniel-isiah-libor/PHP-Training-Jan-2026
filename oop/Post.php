@@ -67,13 +67,25 @@ class Post extends Database
 
     public function list()
     {
-        $stmt = $this->sql->prepare("SELECT * FROM posts");
+        $query = "SELECT posts.*, users.first_name, users.last_name, 
+                  CONCAT(users.first_name, ' ', users.last_name) as full_name
+                  FROM posts 
+                  LEFT JOIN users ON posts.user_id = users.id
+                  ORDER BY posts.created_at DESC";
+        $stmt = $this->sql->prepare($query);
         $stmt->execute();
         $result = $stmt->get_result();
         return $result->fetch_all(MYSQLI_ASSOC);
     }
 
-    public function show() {}
+    public function show($id)
+    {
+        $stmt = $this->sql->prepare("SELECT * FROM posts WHERE id = ?");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc();
+    }
     public function create()
     {
         $user = $_SESSION['user'] ?? null;
@@ -84,7 +96,7 @@ class Post extends Database
 
         // Get and sanitize input
         $this->title = htmlspecialchars($_POST['title'] ?? '');
-        $this->body = htmlspecialchars($_POST['body'] ?? '');
+        $this->body = $_POST['body'];
 
         // Validate input
         if (!$this->validate()) {
@@ -97,7 +109,7 @@ class Post extends Database
         $this->image = $this->handleImageUpload();
 
         // Insert into database - always include image field (NULL if no image)
-        $stmt = $this->sql->prepare("INSERT INTO posts (user_id, title, body, image) VALUES (?, ?, ?, ?)");
+        $stmt = $this->sql->prepare("INSERT INTO posts (user_id, title, body, image, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())");
         $stmt->bind_param("isss", $user['id'], $this->title, $this->body, $this->image);
 
         if ($stmt->execute()) {
@@ -115,9 +127,57 @@ class Post extends Database
         //   
     }
 
-    public function update()
+    public function update($id)
     {
-        //
+        $user = $_SESSION['user'] ?? null;
+        if (!$user) {
+            header("Location: ../login.php");
+            exit;
+        }
+
+        // Get post to verify ownership
+        $post = $this->show($id);
+        // Get post to verify ownership
+        $post = $this->show($id);
+        if (!$post || $post['user_id'] != $user['id']) {
+            $_SESSION['errors'] = ['auth' => 'Unauthorized access.'];
+            header("Location: ../home.php");
+            exit;
+        }
+
+        // Get and sanitize input
+        $this->title = htmlspecialchars($_POST['title'] ?? '');
+        $this->body = $_POST['body'];
+
+        // Validate input
+        if (!$this->validate()) {
+            $_SESSION['errors'] = $this->errors;
+            header("Location: ../edit_post.php?id=" . $id);
+            exit;
+        }
+
+        // Handle image upload
+        $imagePath = $this->handleImageUpload();
+        if ($imagePath) {
+            $this->image = $imagePath;
+            // Update with image
+            $stmt = $this->sql->prepare("UPDATE posts SET title = ?, body = ?, image = ?, updated_at = NOW() WHERE id = ?");
+            $stmt->bind_param("sssi", $this->title, $this->body, $this->image, $id);
+        } else {
+            // Update without image (keep existing)
+            $stmt = $this->sql->prepare("UPDATE posts SET title = ?, body = ?, updated_at = NOW() WHERE id = ?");
+            $stmt->bind_param("ssi", $this->title, $this->body, $id);
+        }
+
+        if ($stmt->execute()) {
+            $_SESSION['success'] = 'Post updated successfully!';
+            header("Location: ../home.php");
+            exit;
+        } else {
+            $_SESSION['errors'] = ['database' => 'Failed to update post. Please try again.'];
+            header("Location: ../edit_post.php?id=" . $id);
+            exit;
+        }
     }
 
     public function delete()
