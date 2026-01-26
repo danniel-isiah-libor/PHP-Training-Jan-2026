@@ -8,8 +8,15 @@ class Post extends Database
 
     public function __construct()
     {
-        session_start();
+        if (!isset($_SESSION)) {
+            session_start();
+        }
 
+        parent::__construct();
+    }
+
+    public function formInitialize()
+    {
         $this->title = htmlspecialchars($_POST['title']);
         $this->body = htmlspecialchars($_POST['body']);
 
@@ -17,7 +24,7 @@ class Post extends Database
 
         $this->validate();
 
-        parent::__construct();
+        return $this;
     }
 
     private function validate()
@@ -40,11 +47,25 @@ class Post extends Database
             header('Location: /create-post.php');
             die();
         }
+
+        return $this;
     }
 
     public function list()
     {
-        //
+        $query = "SELECT posts.id, posts.title, posts.body, posts.updated_at, users.first_name, users.last_name, users.email FROM posts
+        LEFT JOIN users ON posts.user_id = users.id
+        ORDER BY posts.updated_at DESC";
+
+        $results = $this->sql->query($query);
+
+        $posts = [];
+
+        while ($row = $results->fetch_assoc()) {
+            $posts[] = $row;
+        }
+
+        return $posts;
     }
 
     public function show()

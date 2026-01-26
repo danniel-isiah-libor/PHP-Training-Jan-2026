@@ -5,4 +5,4 @@ require_once '../oop/Post.php';
 
 $class = new Post();
 
-$class->create();
+$class->formInitialize()->create();
