@@ -44,7 +44,7 @@ session_destroy();
 
             <p class="mt-10 text-center text-sm/6 text-gray-400">
                 Not a member?
-                <a href="/register.php" class="font-semibold text-indigo-400 hover:text-indigo-300">Register</a>
+                <a href="./register.php" class="font-semibold text-indigo-400 hover:text-indigo-300">Register</a>
             </p>
         </div>
     </div>

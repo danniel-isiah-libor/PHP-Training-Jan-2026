@@ -1,10 +1,14 @@
 <?php
 
+namespace oop;
+
+use oop\Database;
+
 class Login extends Database
 {
     const LOGIN_PAGE = '../login.php';
 
-    private $email, $password, $errors;
+    private $email, $password, $errors, $user;
 
     /**
      * This creates a new class instance.
@@ -17,6 +21,8 @@ class Login extends Database
         $this->password = htmlspecialchars($_POST['password']);
 
         $this->errors = [];
+
+        parent::__construct();
 
         $this->validateFields();
     }
@@ -36,11 +42,19 @@ class Login extends Database
             empty($this->password)
         ) {
             $this->errors['email'] = "Invalid credentials.";
+        } else if (isset($this->email) && !empty($this->email)) {
+            $query = "SELECT * FROM users WHERE email_unique = '$this->email' LIMIT 1";
+
+            $result = $this->sql->query($query);
+
+            if ($result->num_rows < 1) {
+                $this->errors['email'] = "Invalid credentials.";
+            } else {
+                $this->user = $result->fetch_assoc();
+            }
         }
 
         if (!empty($this->errors)) {
-            session_start();
-
             $_SESSION['errors'] = $this->errors;
 
             header("Location: " . self::LOGIN_PAGE);
@@ -53,6 +67,20 @@ class Login extends Database
      */
     public function authenticate()
     {
-        // authenticating....
+        $isVerified = password_verify($this->password, $this->user['password']);
+
+        if (!$isVerified) {
+            $this->errors['email'] = "Invalid credentials.";
+
+            $_SESSION['errors'] = $this->errors;
+
+            header("Location: " . self::LOGIN_PAGE);
+            die(); // exit();
+        }
+
+        $_SESSION['user'] = $this->user;
+
+        header("Location: ../profile.php");
+        die();
     }
 }

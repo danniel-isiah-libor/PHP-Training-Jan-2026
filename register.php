@@ -71,7 +71,7 @@ session_destroy();
 
             <p class="mt-10 text-center text-sm/6 text-gray-400">
                 Already a member?
-                <a href="/login.php" class="font-semibold text-indigo-400 hover:text-indigo-300">Login</a>
+                <a href="./login.php" class="font-semibold text-indigo-400 hover:text-indigo-300">Login</a>
             </p>
         </div>
     </div>
