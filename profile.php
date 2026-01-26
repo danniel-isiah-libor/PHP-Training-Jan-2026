@@ -1,5 +1,10 @@
 <?php
 session_start();
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+    exit;
+}
+
 $user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 
 if (!$user) {

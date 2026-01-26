@@ -6,6 +6,11 @@ $title = "Login";
 require __DIR__ . "/components/head.php";
 
 session_start();
+if (isset($_SESSION['user'])) {
+    header("Location: profile.php");
+    exit;
+}
+
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
 session_destroy();
 ?>
