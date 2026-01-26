@@ -9,6 +9,7 @@
                     <div class="ml-10 flex items-baseline space-x-4">
                         <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
                         <a href="/home.php" aria-current="page" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/home.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Home</a>
+                        <a href="/create-post.php" aria-current="page" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/create-post.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Create Post</a>
                         <a href="/profile.php" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/profile.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Profile</a>
                         <a href="/controllers/logout.php" class="rounded-md px-3 py-2 text-sm font-medium <?php echo ($_SERVER['PHP_SELF'] == '/controllers/logout.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Logout</a>
                     </div>
@@ -60,6 +61,7 @@
         <div class="space-y-1 px-2 pt-2 pb-3 sm:px-3">
             <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
             <a href="/home.php" aria-current="page" class="block rounded-md px-3 py-2 text-base font-medium <?php echo ($_SERVER['REQUEST_URI'] == '/home.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Home</a>
+            <a href="/create-post.php" aria-current="page" class="block rounded-md px-3 py-2 text-base font-medium <?php echo ($_SERVER['REQUEST_URI'] == '/create-post.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Create Post</a>
             <a href="/profile.php" class="block rounded-md px-3 py-2 text-base font-medium <?php echo ($_SERVER['REQUEST_URI'] == '/profile.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Profile</a>
             <a href="/controllers/logout.php" class="block rounded-md px-3 py-2 text-base font-medium <?php echo ($_SERVER['REQUEST_URI'] == '/controllers/logout.php') ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'; ?>">Logout</a>
         </div>
