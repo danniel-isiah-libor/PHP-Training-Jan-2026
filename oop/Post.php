@@ -80,7 +80,12 @@ class Post extends Database
 
     public function show($id)
     {
-        $stmt = $this->sql->prepare("SELECT * FROM posts WHERE id = ?");
+        $query = "SELECT posts.*, users.first_name, users.last_name, 
+                  CONCAT(users.first_name, ' ', users.last_name) as full_name
+                  FROM posts 
+                  LEFT JOIN users ON posts.user_id = users.id
+                  WHERE posts.id = ?";
+        $stmt = $this->sql->prepare($query);
         $stmt->bind_param("i", $id);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -180,9 +185,45 @@ class Post extends Database
         }
     }
 
-    public function delete()
+    public function delete($id)
     {
-        //
+        $user = $_SESSION['user'] ?? null;
+        if (!$user) {
+            return ['status' => false, 'message' => 'You must be logged in to delete a post.'];
+        }
+
+        // Get post to verify ownership
+        $post = $this->show($id);
+
+        if (!$post) {
+            return ['status' => false, 'message' => 'Post not found.'];
+        }
+
+        if ($post['user_id'] != $user['id']) {
+            return ['status' => false, 'message' => 'Unauthorized access. You do not own this post.'];
+        }
+
+        // Delete image if exists
+        if (!empty($post['image'])) {
+            $imagePath = "../" . $post['image']; // Adjust path relative to controller
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
+            // Also try deleting from root perspective if called from root script (less likely with this structure but safe)
+            if (file_exists($post['image'])) {
+                unlink($post['image']);
+            }
+        }
+
+        // Delete from database
+        $stmt = $this->sql->prepare("DELETE FROM posts WHERE id = ?");
+        $stmt->bind_param("i", $id);
+
+        if ($stmt->execute()) {
+            return ['status' => true, 'message' => 'Post deleted successfully!'];
+        } else {
+            return ['status' => false, 'message' => 'Database error: Failed to delete post.'];
+        }
     }
 
     public function __destruct()

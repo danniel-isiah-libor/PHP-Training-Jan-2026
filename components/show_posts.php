@@ -13,6 +13,22 @@ $posts = $postClass->list();
         <h1 class="text-3xl text-gray-800">All Posts</h1>
     </div>
 
+    <?php if (isset($_SESSION['success'])): ?>
+        <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+            <span class="block sm:inline"><?php echo $_SESSION['success']; ?></span>
+            <?php unset($_SESSION['success']); ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION['errors'])): ?>
+        <?php foreach ($_SESSION['errors'] as $error): ?>
+            <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                <span class="block sm:inline"><?php echo $error; ?></span>
+            </div>
+        <?php endforeach; ?>
+        <?php unset($_SESSION['errors']); ?>
+    <?php endif; ?>
+
     <?php if (empty($posts)): ?>
         <div class="bg-white rounded-lg shadow-md p-12 text-center">
             <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
