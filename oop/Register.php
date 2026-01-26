@@ -1,4 +1,3 @@
-
 <?php
 
 use oop\Database;
@@ -33,6 +32,7 @@ class Register extends Database
         $this->errors = [];
 
         $this->validateFields();
+
         parent::__construct();
     }
 
@@ -86,11 +86,37 @@ class Register extends Database
      */
     public function save()
     {
-        $query = "INSERT INTO users (first_name, last_name, email, password, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())";
+        $password = password_hash($this->password, PASSWORD_BCRYPT); // ARGON2I
+
+        /**
+         * long method...
+         */
+        $query = "INSERT INTO users (first_name, last_name, email, password, created_at, updated_at)
+        VALUES (?,?,?,?,NOW(),NOW())";
 
         $statement = $this->sql->prepare($query);
-        $statement->bind_param("ssss", $this->firstName, $this->lastName, $this->email, password_hash($this->password, PASSWORD_DEFAULT));
+
+        if ($statement === false) {
+            die("Prepare failed: " . $this->sql->error);
+        }
+
+        $statement->bind_param(
+            "ssss",
+            $this->firstName,
+            $this->lastName,
+            $this->email,
+            $password,
+        );
+
         $statement->execute();
+
+        /**
+         * shortcut...
+         */
+        // $query = "INSERT INTO users (first_name, last_name, email, password, created_at, updated_at)
+        // VALUES ('$this->firstName', '$this->lastName', '$this->email', '$password', NOW(), NOW())";
+
+        // $this->sql->query($query);
 
         $this->authenticate();
     }
@@ -100,7 +126,6 @@ class Register extends Database
      */
     private function authenticate()
     {
-
         $query = "SELECT * FROM users WHERE email = '$this->email' LIMIT 1";
 
         $result = $this->sql->query($query);
