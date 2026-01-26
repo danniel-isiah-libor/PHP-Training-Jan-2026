@@ -2,6 +2,13 @@
 <html lang="en" class="h-full bg-white-800">
 
 <?php
+session_start();
+
+if (!isset($_SESSION['user'])) {
+    header("Location: /login.php");
+    die();
+}
+
 $title = "Home";
 require_once "./components/head.php";
 ?>

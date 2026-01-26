@@ -2,10 +2,16 @@
 <html lang="en" class="h-full bg-white-800">
 
 <?php
+session_start();
+
+if (!isset($_SESSION['user'])) {
+    header("Location: /login.php");
+    die();
+}
+
 $title = "Profile";
 require "./components/head.php";
 
-session_start();
 $user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 ?>
 
