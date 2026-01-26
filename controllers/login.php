@@ -1,11 +1,11 @@
 <?php
-
+require_once '../oop/Database.php';
 require_once '../oop/Login.php';
 
+use oop\Login;
+
 $class = new Login();
-
 $class->authenticate();
-
 // require_once '../oop/User.php';
 // require_once '../collections/User.php';
 

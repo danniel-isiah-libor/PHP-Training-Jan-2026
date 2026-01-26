@@ -1,58 +1,67 @@
 <?php
 
-class Login
+namespace oop;
+
+use oop\Database;
+
+class Login extends Database
 {
     const LOGIN_PAGE = '../login.php';
 
-    private $email, $password, $errors;
+    private $email;
+    private $password;
+    private $errors = [];
+    private $user;
 
-    /**
-     * This creates a new class instance.
-     */
     public function __construct()
     {
         session_start();
+        parent::__construct();
 
-        $this->email = htmlspecialchars($_POST['email']);
-        $this->password = htmlspecialchars($_POST['password']);
-
-        $this->errors = [];
-
-        $this->validateFields();
+        $this->email = $_POST['email'] ?? '';
+        $this->password = $_POST['password'] ?? '';
     }
 
-    /**
-     * Validates the input fields.
-     * Collects errors if any field is invalid.
-     * Redirects to login page if there are errors.
-     */
     private function validateFields()
     {
-        if (
-            !isset($this->email) ||
-            empty($this->email) ||
-
-            !isset($this->password) ||
-            empty($this->password)
-        ) {
-            $this->errors['email'] = "Invalid credentials.";
+        if (empty($this->email) || empty($this->password)) {
+            $this->errors[] = "Invalid credentials.";
+            return false;
         }
 
-        if (!empty($this->errors)) {
-            session_start();
+        $stmt = $this->sql->prepare(
+            "SELECT * FROM users WHERE email = ? LIMIT 1"
+        );
+        $stmt->bind_param("s", $this->email);
+        $stmt->execute();
 
-            $_SESSION['errors'] = $this->errors;
+        $result = $stmt->get_result();
 
-            header("Location: " . self::LOGIN_PAGE);
-            die(); // exit();
+        if ($result->num_rows === 0) {
+            $this->errors[] = "Invalid credentials.";
+            return false;
         }
+
+        $this->user = $result->fetch_assoc();
+        return true;
     }
 
-    /**
-     * Authenticates the user.
-     */
     public function authenticate()
     {
-        // authenticating....
+        if (!$this->validateFields()) {
+            $_SESSION['errors'] = $this->errors;
+            header("Location: " . self::LOGIN_PAGE);
+            exit;
+        }
+
+        if (!password_verify($this->password, $this->user['password'])) {
+            $_SESSION['errors'] = ["Invalid credentials."];
+            header("Location: " . self::LOGIN_PAGE);
+            exit;
+        }
+
+        $_SESSION['user'] = $this->user;
+        header("Location: ../profile.php");
+        exit;
     }
 }
