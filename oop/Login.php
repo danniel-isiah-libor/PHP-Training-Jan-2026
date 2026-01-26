@@ -80,7 +80,7 @@ class Login extends Database
 
         $_SESSION['user'] = $this->user;
 
-        header("Location: ../profile.php");
+        header("Location: ../home.php");
         die();
     }
 }
